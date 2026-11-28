@@ -19,7 +19,7 @@ std::string MpvController::watchLaterDir() {
 }
 
 bool MpvController::init(VkInstance inst, VkPhysicalDevice pd, VkDevice dev,
-                         uint32_t qfi, bool benchmark, bool hwaccel,
+                         uint32_t qfi, bool benchmark, const char *hwdec,
                          const char *vf_opt,
                          const std::vector<std::pair<std::string, std::string>> &passthrough,
                          const VkPhysicalDeviceFeatures2 *features,
@@ -41,15 +41,32 @@ bool MpvController::init(VkInstance inst, VkPhysicalDevice pd, VkDevice dev,
     vkp.num_extensions      = num_dev_exts;
 
     mpv_set_option_string(mpv_, "vo", "libmpv");
-    if (hwaccel)
-        // N 卡专用应用：直接 NVDEC（CUDA 硬解）。auto-unsafe 会先尝试
-        // Vulkan 视频解码（VK_KHR_video_decode_queue）——本驱动探测失败
-        // 后 AV1 不回退 nvdec（"Failed to get pixel format" 播放失败），
-        // HEVC 虽有探测错误但回退成功。显式 nvdec 稳定（AGENTS.md codec
-        // 规则：av1_nvdec/h264_nvdec/hevc_nvdec）。
-        mpv_set_option_string(mpv_, "hwdec", "nvdec");
-    if (vf_opt && *vf_opt)
-        mpv_set_option_string(mpv_, "vf", vf_opt);
+    if (hwdec && *hwdec) {
+        // Policy lives in main.cpp: "nvdec" when a CUDA device matches the
+        // Vulkan device we render with (zero-copy path), "auto-safe" (mpv's
+        // whitelisted autoprobe: nvdec before vaapi before drm) otherwise, and
+        // "no" for --no-hwaccel. auto-unsafe is never used: it tries Vulkan
+        // video decode (VK_KHR_video_decode_queue) first, and on drivers where
+        // that probe fails AV1 does not fall back to nvdec ("Failed to get
+        // pixel format").
+        mpv_set_option_string(mpv_, "hwdec", hwdec);
+    }
+    if (vf_opt && *vf_opt) {
+        // ⚠ 返回值必须检查：链里任何一个滤镜名在当前 libmpv 里不存在（例如滤镜
+        // 没被注册的历史构建）都会让整条 vf 被 mpv 丢掉，AI 全静默直通、界面
+        // 不报任何错。这里至少留一条 ERR + 明确原因。
+        const int vf_rc = mpv_set_option_string(mpv_, "vf", vf_opt);
+        if (vf_rc < 0) {
+            // 两种可能，日志里都要能区分：
+            //  · libmpv 用 -Dno_rtx=true 构建（无 N 卡测试安装）→ 预期行为，WARN；
+            //  · 正常构建但滤镜漏注册（2026-11-28 的回归）→ 必须当 ERR 查。
+            MLOG_ERR("mpv rejected the vf chain (%s): %s",
+                     mpv_error_string(vf_rc), vf_opt);
+            MLOG_WARN("playing without AI. Expected for a -Dno_rtx=true build; "
+                      "otherwise the filters are missing from libmpv "
+                      "(check: mpv --vf=help lists hwup/vsr/vfg/truehdr)");
+        }
+    }
     for (const auto &kv : passthrough)
         mpv_set_option_string(mpv_, kv.first.c_str(), kv.second.c_str());
 
@@ -179,13 +196,14 @@ void MpvController::eventLoop() {
             // mpv 自己的播放进度状态行（AV: ...，每秒一行）转发无价值——
             // 客户端 stderr 只转发真正的日志（非 status 前缀）；状态行
             // 内容由 logCb_ 消费后进 OSD。
-            bool is_status = strcmp(lm->level, "status") == 0;
-            if (is_status) {
-                if (logCb_)
-                    logCb_(lm->text);
-            } else {
+            // The callback sees **every** forwarded message: not all of the
+            // structured channels are at "status" level (the filters' vfx-error
+            // line is MSGL_ERR). Status lines are consumed by logCb_ (OSD);
+            // everything else is forwarded to stderr exactly as before.
+            if (logCb_)
+                logCb_(lm->text);
+            if (strcmp(lm->level, "status") != 0)
                 fprintf(stderr, "[mpv %s] %s", lm->level, lm->text);
-            }
             continue;
         }
         if (ev->event_id == MPV_EVENT_SHUTDOWN)

@@ -227,7 +227,9 @@ sources = files(
     'video/filter/refqueue.c',
     'video/filter/vf_format.c',
     'video/filter/vf_sub.c',
-    'video/filter/vf_vsr.c',
+    # vf_vsr.c 不在这里：它和 VFX/CUDA 那批滤镜一起被下面的 -Dno_rtx 开关门控
+    # （之前重复列在无条件清单里，no-rtx 构建仍会把它编进来 → 链接报 cuMemAlloc
+    # 等未定义符号。正常构建由 features['vsr'] 那段加入，行为不变）。
     'video/out/vulkan/libmpv_vk.c',
     'video/fmt-conversion.c',
     'video/hwdec.c',
@@ -1796,20 +1798,43 @@ conf_data = configuration_data()
 conf_data.set_quoted('CONFIGURATION', meson.build_options().strip().replace('\\', '\\\\'))
 conf_data.set_quoted('DEFAULT_OPTICAL_DEVICE', optical_device)
 
-# TensorRT 探测（RIFE 后端专用；默认的 VFG 走纯 dlopen 的 VFX 运行时，不需要
-# TRT）。fruc_backend=rife 而缺 TRT 是**硬报错**（见下方 FRUC backend 段），
-# 不存在"无 TRT 就静默降级直通"的构建（旧描述已不成立）。
-# MUST be before the features loop below（fruc-rife 特性与 config.h 都在那里生成）。
-trt_h = cc.has_header('NvInfer.h')
-# libnvinfer is dlopen'd at runtime (RTLD_LOCAL — isolates TRT 11 from VFX's
-# bundled TRT 10; linking globally cross-binds symbols and crashes).
-cudart_lib = cc.find_library('cudart', dirs: '/opt/cuda/lib64', required: false)
-has_trt = trt_h and cudart_lib.found()
+# TensorRT probing (RIFE backend only; the default VFG backend goes through the
+# dlopen'd VFX runtime and never needs TRT). Skipped unless -Dfruc_backend=rife:
+# RIFE is unmaintained and the only consumer, and a vfg/no-rtx build must not
+# even look for NvInfer.h / cudart (it would otherwise show up in the feature
+# list for no reason). A rife build with missing TRT is a hard error below.
+# MUST be before the features loop below (fruc-rife feature and config.h).
+if get_option('fruc_backend') == 'rife'
+    trt_h = cc.has_header('NvInfer.h')
+    # libnvinfer is dlopen'd at runtime (RTLD_LOCAL — isolates TRT 11 from VFX's
+    # bundled TRT 10; linking globally cross-binds symbols and crashes).
+    cudart_lib = cc.find_library('cudart', dirs: '/opt/cuda/lib64', required: false)
+    has_trt = trt_h and cudart_lib.found()
+else
+    has_trt = false
+endif
 features += {'trt': has_trt}
 # FRUC 后端 = rife 时才编译/注册 vf_rife（vfg 走 VFX VideoFrameGeneration）。
 # 合成特性：生成 config.h 的 HAVE_FRUC_RIFE（filters/user_filters.c 据此门控注册项），
 # 必须在下方 features 循环之前。
 features += {'fruc-rife': get_option('fruc_backend') == 'rife'}
+
+# VSR filter (NVIDIA VFX SDK) — requires CUDA toolkit
+cuda_inc = '/opt/cuda/include'
+cuda_lib_dir = '/opt/cuda/lib64'
+cuda_h = cc.has_header('cuda.h', args: '-I' + cuda_inc)
+nvrtc_h = cc.has_header('nvrtc.h', args: '-I' + cuda_inc)
+cuda_lib = cuda_h ? cc.find_library('cuda', required: false) : dependency('', required: false)
+nvrtc_lib = nvrtc_h ? cc.find_library('nvrtc', dirs: cuda_lib_dir, required: false) : dependency('', required: false)
+# -Dno_rtx=true：显式关掉整块 VFX/CUDA（无 N 卡机器用）。没有 CUDA toolkit 的
+# 机器上本来就会因为 cuda_h/nvrtc_h 缺失走到 disabled，这个开关是为了"在有 CUDA
+# 的开发机上也能构建同一个无 CUDA 产物"（发布/测试两种机器都能复现）。
+has_cuda = not get_option('no_rtx') and cuda_h and nvrtc_h and cuda_lib.found() and nvrtc_lib.found()
+features += {'vsr': has_cuda}
+# ⚠ vsr 必须在 features 循环之前并入：config.h 的 HAVE_VSR 就是这条循环生成的，
+#   而 filters/user_filters.c 的 hwup/rot/eye/vsr/vfg/truehdr 注册项靠它门控。
+#   漏了它 = 滤镜编译进去了但一个都不注册 → 整条 vf 被 mpv 丢掉、AI 静默全直通
+#   （2026-11-28 用户报"插帧完全失效"的根因，9364663 引入）。
 
 # Loop over all features in the build, create a define and add them to config.h
 feature_keys = []
@@ -1870,15 +1895,6 @@ major = client_h_define.split('|')[0].split('<<')[0].strip('() ')
 minor = client_h_define.split('|')[1].strip('() ')
 client_api_version = major + '.' + minor + '.0'
 
-# VSR filter (NVIDIA VFX SDK) — requires CUDA toolkit
-cuda_inc = '/opt/cuda/include'
-cuda_lib_dir = '/opt/cuda/lib64'
-cuda_h = cc.has_header('cuda.h', args: '-I' + cuda_inc)
-nvrtc_h = cc.has_header('nvrtc.h', args: '-I' + cuda_inc)
-cuda_lib = cuda_h ? cc.find_library('cuda', required: false) : dependency('', required: false)
-nvrtc_lib = nvrtc_h ? cc.find_library('nvrtc', dirs: cuda_lib_dir, required: false) : dependency('', required: false)
-has_cuda = cuda_h and nvrtc_h and cuda_lib.found() and nvrtc_lib.found()
-features += {'vsr': has_cuda}
 if features['vsr']
     dependencies += [cuda_lib, nvrtc_lib]
     sources += files(
@@ -1886,6 +1902,10 @@ if features['vsr']
         'video/filter/vsr_proc.c',
         'video/filter/vfx_loader.c',
         'video/filter/vf_hwup.c',
+        # VSR 本体（AI 超分）。⚠ 必须留在这里：9364663 删掉了上面的"无条件
+        # 加入"，若这里也不列它，链接期才会以 `undefined reference to vf_vsr`
+        # 暴露（HAVE_VSR 修好之前则更糟：整条链静默消失）。
+        'video/filter/vf_vsr.c',
         # CUDA 零拷贝旋转（hwup 之后、vsr/vfg 之前；angle=0 时直通）。
         'video/filter/vf_rot.c',
         # 单眼输出（SBS/TAB → 一只眼的 2D 画面；eye=off 时直通）。
@@ -1901,7 +1921,11 @@ if features['vsr']
     )
     message('VSR filter: enabled')
 else
-    message('VSR filter: disabled (CUDA toolkit not found)')
+    if get_option('no_rtx')
+        message('VSR filter: disabled (-Dno_rtx=true, no CUDA dependency)')
+    else
+        message('VSR filter: disabled (CUDA toolkit not found)')
+    endif
 endif
 
 # FRUC backend（默认 vfg）：vfx_loader 是 VSR/VFG 共用的 VFX 库加载层，无条件编入；
