@@ -2,11 +2,14 @@
 
 > 本文件由 DeepSeek Harness 转写：来源 = 开发机上的 Claude Code 会话记忆（已筛选：保留知识/经验类 6 个主题，移除过程性/过期记录；清洗隐私/密钥后拉入仓库 `docs/memory/`）+ 原 `CLAUDE.md`（已于 2026-08 删除，信息脱节），并已对照 master 代码（`7bae9ce`）修正其中的失效/冲突信息。
 >
-> **⚠ 当前在办（接手先读）**：**0.8.0 已发布**（tag `v0.8.0` = `130649b`；standard ~7 MB /
-> full ~81 MB 两个包）。master 在此之上还有 PR #82（install 修复，已合）与 PR #83
-> （no-rtx 的 `hwdec` 自适应 + vfg 构建不再探测 TRT，待合）。**no-rtx 仍只支持源码安装**
-> （`NO_RTX=1` 构建 + `install.sh --dev --no-rtx`），不随发行包分发；下一步是把 libmpv 的
-> `libcuda`/`libnvrtc` NEEDED 改成运行时 dlopen，让 standard 包也能在无 N 卡机器上启动。
+> **⚠ 当前在办（接手先读）**：**0.8.0 已发布**（tag `v0.8.0` = `130649b`）；**下一个是 0.8.1**
+> （版本号已在 `meson.build` 里 bump）。PR #82（install 修复）、#83（no-rtx 的 `hwdec` 自适应 +
+> vfg 不再探测 TRT）已合入 master；**PR #84 是 0.8.1 的主体**：libmpv 的 `libcuda`/`libnvrtc`
+> 改为运行时 dlopen（standard 包从此能在无 N 卡机器上启停）、`cuCtxCreate` 参数顺序修复、
+> install.sh 审计（原子拷贝/空 HOME/旧 Qt/清残留/英文输出/按发行版给依赖命令）+ 回归套件、
+> 启动预热只在有 AI 设备时跑（无 N 卡机器不再每次启动白等、空状态卡不再假装"拖文件进来"）+
+> 空状态卡的 opening 态（见「启动与会话行为」）。
+> **no-rtx 仍只支持源码安装**（`NO_RTX=1` + `install.sh --dev --no-rtx`），不随包分发。
 > 测试与构建命令见 `wiki/Development.md` 与 `README.md`；发布流程见本文件
 > 「版本号先对齐」「发版说明」两条。
 > （临时交接文档一律写在本地 `docs/handover/`、**用完即删**——它不随仓库分发，留着只会
@@ -87,6 +90,15 @@ Linux 桌面视频播放器：**NVIDIA VFX SDK 实时 AI 超分 / 插帧 / SDR�
    - **PR 描述里必须写 `Closes #NN`**（2026-11-16 教训）：PR #60 只在正文提到 #57、
      没写关闭关键字 → 合并后 issue 既没自动关闭、也没建立 PR 关联；事后把
      `Closes #57` 补进**已合并** PR 的正文，关联能补上（实测有效）。
+   - **一个 PR 要把主题内的连带问题一起解决完**（2026-11-29 用户明确要求）：
+     同一个主题下发现的相邻缺陷、文档、文案、测试、安装/打包影响，都在**这个 PR**
+     里收口——不许留"下个 PR 再说"的尾巴，也不许只改一半就让别人 review。
+     自检标准：**用户照着 PR 描述验收时，不会因为缺一块而必须再开一轮**；
+     描述里写了的行为，代码/文案/测试/文档四处都得对得上。
+   - **确实必须拆分的例外（2026-11-29 用户补充）**：只有在改动面/风险确实要分开时才拆
+     （例如行为修复与需要单独长测的架构改动）。这时后继 PR **必须在描述里写明前置条件**：
+     依赖哪个 PR/分支、合并顺序、以及"在本 PR 合并前不能单独合并/发布"，正文放一行可检索的
+     `Depends on #NN`。不写前置条件的拆分 = 让人以为它能独立合并，等于把连带问题丢掉。
    - 一个 PR 一个主题，描述里贴验证输出（测试命令 + 关键断言结果）；
    - 当天就犯过：L1/L2 键位重构的 PR #55 建好 2 分钟内用 `--admin` squash 合并，
      分支保护本来就是"必须 review"，绕过它等于把 review 这一步删掉。
@@ -327,14 +339,56 @@ Linux 桌面视频播放器：**NVIDIA VFX SDK 实时 AI 超分 / 插帧 / SDR�
   `vfx-error` 根本到不了客户端（现象：真实的 -1002 失败只在 stderr 里，卡片不弹）。已改为所有
   转发消息都过 `logCb_`，stderr 转发行为不变。
 - **标准包在无 NVIDIA 驱动的机器上起不来（2026-11-28 实测，`error while loading shared libraries:
-  libcuda.so.1`）**：`libmpv.so.2` 的 NEEDED 里只有 `libcuda.so.1` / `libnvrtc.so.13` 是我们自己的
-  VFX 滤镜带进来的（系统 FFmpeg 的 libavutil/libavcodec **不** NEED libcuda，mpv 的 cuda hwdec 走
-  FFmpeg 的运行时加载；VFX SDK 库本来就是 `vfx_loader.c` dlopen 的）。所以**把滤镜里的 cu*/nvrtc*
-  调用改成运行时 dlopen（照 `CudaProbe` / `vfx_loader` 的函数表模式）可以彻底去掉这两个 NEEDED**，
-  一个包就能在所有机器上启动（无驱动时 `cuda_load_libraries()` 失败 → 按 `reason=sdk` 直通 + 禁用
-  面板）。工作量 = 一张函数表 + 约 30 个调用点机械替换，风险集中在错误路径。
-  **暂缓**：目前没有对无 N 卡机器公开发布的打算（用户 2026-11-28），只为测试保留了
-  `-Dno_rtx=true` 构建路径（见下条）。
+  libcuda.so.1`）→ 已修（2026-11-29）**：`libmpv.so.2` 的 NEEDED 里只有 `libcuda.so.1` /
+  `libnvrtc.so.13` 是我们自己的 VFX 滤镜带进来的（系统 FFmpeg 的 libavutil/libavcodec **不** NEED
+  libcuda，mpv 的 cuda hwdec 本来就是 `dlopen` 的；VFX SDK 库也由 `vfx_loader.c` dlopen）。
+  修法 = **同名符号前向转发**（`video/filter/cuda_dyn.c`）：它定义滤镜对象引用到的全部 25 个 `cu*`
+  + 8 个 `nvrtc*` 符号，函数体是"首次调用时 `dlopen("libcuda.so.1")` / `dlopen("libnvrtc.so.13")`
+  + `dlsym`"，库/符号缺失时返回 `CUDA_ERROR_NOT_INITIALIZED` / `NVRTC_ERROR_INTERNAL_ERROR`；
+  meson 只留 CUDA **头文件**（`-I/opt/cuda/include`），不再 `-lcuda`/`-lnvrtc`。
+  ⚠ 表里的 dlsym 名必须是 ABI 名（`cuMemAlloc_v2`/`cuCtxCreate_v4`/`cuMemcpy2DAsync_v2` …），
+  `cuda.h` 的 `#define` 会把定义体里的公开名自动改写成它们；**漏一个就是链接期 `undefined
+  reference`**（这是刻意的失败模式，别加回 `-lcuda` 掩盖）。`nm -u` 是核对清单。
+  运行时自检：`cuda_dyn_probe()`（`CudaDynInfo`：库是否加载、驱动 API 版本、nvrtc 版本、错误串）；
+  首次使用时打一行 `cuda-dyn: libcuda loaded (driver API 13.5, cuInit=0, 1 device)`，
+  无驱动时打 `cuda-dyn: libcuda: ...` 然后整条链直通（客户端 `aiAvailable=false` 已禁用 VFX 面板，
+  不需要滤镜再报 `reason=sdk`）。验证：`readelf -d libmpv.so.2.6.0` 无 cuda/nvrtc；
+  `mpv --vo=null --vf=hwup,vsr:scale=2` 无显示环境下 init ok + NVRTC 编译成功；
+  `CUDA_VISIBLE_DEVICES=999` 时 `cuInit=100` 且降级为直通不崩。
+  `install.sh` 的 `libcuda` 检查已同步降级为**警告**（不改 `OK`、不中止），另加一条 `libnvrtc` 软检查
+  （它已不在 manifest 里，缺失只影响超分）；**VFX 下载逻辑不变且不能按"有没有 N 卡"跳过**——安装是唯一
+  的下载机会（用户 2026-11-29 明确），独显被禁用/挂起时跳过等于永远装不上。
+  ⚠ 安装卫生：`deps.manifest` 只由**发布包**生成 —— dev 安装会删掉旧发布包留下的那份（否则缺
+  libcuda/libnvrtc 的机器上会报假失败）；包/dev 安装都会清理"当前来源不再提供"的 `libmpv.so*`
+  旧名字（`.so.2.5.0` 之类，SONAME 是 `libmpv.so.2`，它们不加载但会让人判断错版本）。
+  ⚠ **任何 `.so` 复制必须走 `copy_into`（temp + rename）**：正在运行的播放器 mmap 着这些文件，
+  `cp` 的截断式覆盖会让它 SIGBUS（VFX 库、cudart sibling、捆绑 Qt 都踩过这个口子，2026-11-29 修）；
+  Qt 插件/QML 目录改为"旁路建好再整目录 rename"。空 `HOME` 直接拒绝（否则路径退化成 `/.local`、
+  `rm -rf $VFX_SIBLING` 指向 `/nvidia_vfx.libs`）。full→standard 升级会移除旧的捆绑 Qt
+  （否则 RUNPATH 顶替系统 Qt，跨 6.12.x 混装 = `QObjectPrivate … private API` 崩溃）。
+  回归用例：`tests/install/install_cases.sh`（隔离 HOME，10 个用例；本机 47 条断言、无 N 卡机器
+  42 条，均通过）。
+  ⚠ 缺依赖时的指引 = `scripts/dep-hints.sh`（随包分发，只打印**绝不安装**）：优先问包管理器
+  谁提供该 soname（`pacman -F` / `dnf repoquery --whatprovides` / `zypper what-provides` /
+  `apt-file`），pacman 另有静态兜底表（用 `pacman -Qo` 实测出来的）；查不到就直接说"没有这个
+  ABI，用 full 包或源码"。pacman 必须提示 `-Syu`（`-S` 是部分升级）。包内
+  `lib/vsr-player/VSR-FFMPEG-MAJOR` 由 `build_release.sh` 从 libmpv NEEDED 生成 ——
+  install.sh 的"运行时 FFmpeg major ≠ 构建 major"警告依赖它，此前是**双料死代码**
+  （文件没人生成 + ldd 查的是去版本化名 `libavcodec.so`，而包里实际是 `libavcodec.so.63`）。
+  ⚠ **FFmpeg 跨 major 根本不可桥接（2026-11-29 实测，推翻 2026-10-26 的 de-versioning 前提）**：
+  FFmpeg 每个 major 有独立的**符号版本命名空间**（`libavutil.so.61` 只定义 `LIBAVUTIL_61`），
+  而 libmpv 引用了 121 个 `LIBAVUTIL_61` + 59 个 `LIBAVCODEC_63` + …。把 NEEDED 去版本化、
+  再建 `.so.63 → .so.61` 兼容软链后，加载器直接报
+  `version 'LIBAVUTIL_61' not found`（用 Debian 13 的 FFmpeg 7.1.5 库实测，`ldd -r` 七个库
+  全部同款）→ `soname-compat.sh` 的校验会回滚，用户看到的仍是缺库。所以扩大 standard
+  覆盖面只有三条真路：**同 major / full 包（自带 FFmpeg）/ 源码构建**。
+  现状：`soname-compat.sh` 把 FFmpeg 家族加入"拒绝跨 major"（只允许同 soname 换路径）；
+  `dep-hints.sh` 遇到"本机有同族但不同 major"时直说装包无用、指向 full/源码，且**不再**
+  建议 `pacman -S ffmpeg`（那会再装错一代）；`rewrite-needed.py --ffmpeg` 保持不调用。
+  各发行版实测（2026-11-29 联网）：Arch/CachyOS、Debian sid、Ubuntu 26.04、Fedora 45、
+  NixOS unstable、Tumbleweed(packman) = FFmpeg 9（`.63`）；Debian 13 = 7.1.5（`.61`）、
+  Debian 12 = 5.1.9（`.59`）、Ubuntu 24.04 LTS = 6.1.1（`.60`）、Fedora 44 = 8（`.62`）、
+  RHEL/EPEL 10 = 7.1.5（`.61`）、Alpine edge = 6/7（`.60/.61`）。
 - 无 N 卡机器的测试构建：`NO_RTX=1 MPV_BUILD_DIR=build/mpv-nortx bash scripts/build_mpv.sh` +
   `VSR_MPV_BUILD=build/mpv-nortx bash scripts/install.sh --dev --no-rtx`（详见脚本头注释）。
 - 验证（2026-11-28，dev 构建）：① 真实显存饥饿（`build/scratch/gpu_hog` 压到 free≈640 MiB，
@@ -449,9 +503,30 @@ Linux 桌面视频播放器：**NVIDIA VFX SDK 实时 AI 超分 / 插帧 / SDR�
 ### 启动与会话行为（2026-10-17）
 
 - **命令行输入 = 播放列表（mpv 语义，2026-10-18）**：位置参数与 `--playlist <file|->` 按**出现顺序**登记（`Options::Input`）；`--playlist` 的内容在展开时插入它出现的位置。多条 → 首条 `loadfile`（replace + 播放）+ 其余 `loadfile … append`（`MpvController::appendFile`）。播放列表文件 = m3u/纯文本（跳过空行与 `#` 注释，去行尾 CR），`-` = 从 stdin 读到 **EOF**（ff2mpv wrapper 的 `--playlist=-` 就是这条；交互式终端下别用，会一直等）。给了输入就**不**走 idle 恢复、也不恢复上次列表；展开后为空 → 不载入媒体（对齐 mpv 空列表 → idle）。展开在读入时做（`main.cpp: expandInputs()`），`Options::parse` 保持纯字符串解析、不做 I/O。
+- **桌面入口的 Exec 必须是 `%U`（不能是 `%f`），否则 Dolphin 多选打开会起多个实例（2026-11-29）**：
+  KDE 的"多选 → 右键 → 打开方式"走 `KFileItemActions` → `KIO::ApplicationLauncherJob`，它按
+  `urls.count() > 1 && !KService::allowMultipleFiles()` 决定起几个进程（kio `applicationlauncherjob.cpp`），
+  而 `allowMultipleFiles()` 只在 Exec 里出现 **%U/%F** 时为真（用 KService 探针实测：`%f` → false，
+  `%U`/`%F` → true）。写 `%f` 就会每个文件起一个播放器。命令行从 0.3.0 起就按 mpv 语义接受多个位置
+  参数（首条播放、其余入队，目录交给 mpv 展开），`file://` URL 在 `PlayerViewModel::openFiles` 里经
+  `toLocalPath()` 转成本地路径，所以换 `%U` 之后多选 = 一个进程 + 一条播放列表。`data/vsr-player.desktop.in`
+  里也写了这段理由，别"简化"回 `%f`。
 - **无参数启动 = idle**：只恢复上次播放列表（`restorePlaylistIdle()` 全 `loadfile … append`，mpv 无 current 条目 → 不解码、不建滤镜链、不 Load 引擎、不做续播 seek），按播放才 `resumeLastPath()` → `playlist-play-index` 载入，mpv 用 watch_later 自动恢复上次进度。命令行给了文件、或显式 `-- --pause=yes` → 立即载入（mpv 语义）。
 - 起因：曾有"启动暂停"实现（`pause=yes` 选项 + 启动即载入），但 mpv 精确 seek 会把"关键帧→目标位置"的帧**过完滤镜链再丢掉**（实测 `start=12.302`/关键帧 6.25s → 142 源帧、VFG 570 输出帧白跑、海报晚 1.6s）；日志里那批 `vfg-status` 是丢弃帧不是播放。完整测量与被否方案：`docs/memory/startup-idle-policy.md`。
 - idle 时 mpv 的 `pause` 初值为 false → `pause` 观察器按 `updatePlaying(!p && fileLoaded_)` 判定，否则 UI 未载入就显示"播放中"。
+- **引擎预热只对"有 AI 设备"的机器生效，且预热期间要显示正确的空状态卡（2026-11-29）**：
+  冷启动预热（`main.cpp` 的 `warmupProc`）在 `~/.nv/ComputeCache` 为空时用随包 `mpv-vsr`
+  跑 4 帧把内核编译掉，并把 `loadFile` 推迟到子进程退出（异步：`QProcess` + `finished`，
+  **不阻塞**；`FailedToStart` 时 Qt 不发 `finished`，必须另接 `errorOccurred`，否则只能等
+  90 s 兜底）。判据必须是 `aiAvailable && cache 为空`——无 CUDA 的机器上 `~/.nv` **永远
+  不会出现**，只看缓存会让每次启动都白等（zmq-ally / AMD 核显实测 2.1 s），且这期间
+  `mediaPhase` 为 0 → 窗口显示"拖文件进来"的 idle 卡；用户 2026-11-29 报的"打开网络视频时
+  仍显示 idle 弹窗"就是它，**与网络路径无关**（本地文件同样复现）。
+  现在 `mediaPhase` 三态齐用：`0 idle / 1 opening / 3 failed`；预热推迟期间调
+  `PlayerViewModel::notePrewarm()` 进 1，空状态卡显示 "Opening… / 首次运行：正在编译 AI
+  内核…"；从 idle 打开任何源（`openFiles` / `resumeLastPath`）也进 1 并显示源名，出口 =
+  `FILE_LOADED`→2、`END_FILE`/失败→3、`stop`→0（不会停在 1）。文案走 i18n（`Opening…`、
+  `First run: compiling AI kernels…`）。
 - **`--audio-wait-open` 自 mpv 0.33 起就是空操作（0.42 / master 仍如此，2026-11-27 复核）**：
   选项 → `opts->audio_wait_open`，唯一消费者在 `player/audio.c:496` 把它写进
   `ao_chain.ao_resume_time`（声明 `player/core.h:201`），**全树没有任何读取者**。
@@ -1010,7 +1085,14 @@ RPC `set-preview-width` 是**渲染像素**的显式覆盖（测试/脚本用，
    漏掉 `setsar=1` 时 mpv 的 `dw/dh` 再乘一次（640×360 → 640×720，缩略图变竖条）。
 
 **边界**：纯音频（无视频轨）不启用；直播只用 mpv 的通用信号 `isLiveSource()`
-（`seekable=no` 或 seek 失败后确认的线性源）排除。
+（`seekable=no` 或 seek 失败后确认的线性源）排除。**光盘必须排除在"线性流"之外**：
+mpv 0.42 的 `demux_disc.c` 自己写着 `partially_seekable = !is_cdda`（定位归盘 VM 管），
+所以每张盘都报 `partially-seekable=yes`；若照 `isLiveSource()` 归类，一张盘会被当成直播
+——盘的 watch_later 被删（永远不续播）、开播的 `--pause=yes` 被撤销、缩略图被判据
+`!isLiveSource()` 永久关掉（2026-11-29 实测：每张盘 FILE_LOADED 后必打
+`live/linear source (not seekable)`，缩略图在第一次 playlist 变化时被收回）。
+判据用 mpv 的 `file-format == "disc"`（`onFileLoadedFromEventThread`），并在
+`markLiveSource()` 里再兜一层（"Cannot seek" 那条路径也不能把盘打成直播）。
 
 ⚠ **直播流的缩略图"不可信"（2026-11-15 用户定：判不准就不做控制）**：试过两道额外判据都被否：
 - **`duration > 0` 才算点播**：会误伤 HLS **点播**（实测 mux 的 HLS VOD `duration` 也是 `None`）；
@@ -1125,6 +1207,15 @@ RPC：`preview <png> <秒>`、`get-preview-state`、`get-chapters`、`get|set-pr
   `m_config_cache_update()` 读值，`no` 立即 `mp_subfilter_destroy()`；选项
   change flag = `UPDATE_IMGPAR`（只 reset 解码器参数 + 强制刷新），**不重建用户
   滤镜链**（VSR/VFG 引擎保留）。只读状态 `deinterlace-active`（`player/command.c:1441`）。
+
+⚠ **判"反交错有没有生效"看帧率，不看日志里那条失败行**（2026-11-29 实测，用户纠正）：
+切换文件的那一瞬间可能打一次 `failed to configure the filter graph` +
+`Disabling filter userdeint because it has failed.` ——那是**旧链拆解**时的一次配置失败，
+紧接着 `Playing: <新文件>` 会重建链并成功；画面照常有反交错。
+真正的判据 = **交付帧率翻倍**：29.97i 的盘在链上会以 **59.94 fps** 进入滤镜
+（bwdif `send_field` 每场一帧），所以日志里的
+`vfg: max-fps engaged (src=59.940060 k=2 cap=60)` + `vfg-status: mode=passthrough
+reason=max-fps` 是**正常现象**（59.94 × 2 > 60），不是插帧坏掉。
 
 **本项目的接入（三态开关，右键**二级菜单**）**：
 
@@ -1243,20 +1334,30 @@ slave 打开被我们那条"让 lavf 给 playlist 让路"的补丁拒掉 → **I
   `--bluray-min-title-length`（文档自己举例 180 s），但我们评估后认为把这类偏好的
   UI 做全（阈值档位、重开生效的提示、它会改变 `edition` 编号的说明）属于臃肿、
   用处不大，所以**不暴露**，保持上游默认（0 = 全列）。
-- ⚠ **进菜单模式下断点续播静默失效**（实测 `--disc-menu=yes --start=1800`：盘 VM 接管，
-  start 被忽略）。**2026-11-26 用户定：先按静默失效处理**，不特殊处理、不提示，后续再讨论。
+- ⚠ **光盘不能续播（已知限制，2026-11-29 用户确认）**：两层原因，都不用再"修"——
+  ① mpv 自己就不给盘写位置：`player/configfiles.c:328` 的
+  `if ((demux && (!demux->seekable || demux->partially_seekable)) …) → "Not seekable, or time
+  unknown - not saving position."`，而盘恒为 `partially_seekable`（`demux_disc.c:1181`），
+  所以 watch_later 条目里**从来没有 `start`**（实测退出日志就有这句）；
+  ② 就算手工给了 `--disc-menu=yes --start=1800`，盘 VM 接管后 start 也被忽略。
+  客户端不必为此加任何门控（把盘从"直播流"里摘出来、恢复 `save-position-on-quit` 也不会
+  让它续播，只是不再删盘的其他 watch_later 状态）。
 - 实测（本机 20.6 GB / 18.8 GB 两张盘）：`--disc-menu=yes` 打开 → 先播盘上的 first-play
   （约 30 s）→ ~38.5 s 时 `disc-menu-active=1`、日志
   `current-edition 1->6 (menu_active=1)` + `overlay on`；`edition-list` = N 条 title +
   `Disc Menu`。`--disc-menu=no`（默认关时）直接进最长 title（1:18:30 / 1:48:26）。
-- **偏离清单（overlay vs 上游 v0.42.0，2026-11-27 核对）**：只剩两处
-  1. `stream_bluray.c`：`stream_info_bdmv_dir.stream_origin` 由 `UNSAFE` 改成
+- **偏离清单（overlay vs 上游 v0.42.0，2026-11-29 核对）**：三处，全在 `stream_bluray.c`
+  1. `stream_info_bdmv_dir.stream_origin` 由 `UNSAFE` 改成
      `STREAM_ORIGIN_FS`——否则"目录 / m3u 里的 ISO、BDMV 目录"被 `check_origin()` 拒掉
      （现象：`Failed to recognize file format`、`[disc] probed stream 0 failed`、
      `mp2: Header missing`；`bd://` 条目仍按上游被拒）。
-  2. `stream_bluray.c`：`BD_EVENT_PLAYLIST` 里一行 INFO 诊断
+  2. `BD_EVENT_PLAYLIST` 里一行 INFO 诊断
      （`disc title: playlist N -> title M` / `... is not in the title list (no title)`，
      只在 playlist 或 title 变化时打）。纯日志，无行为变化。
+  3. `BD_EVENT_PLAYLIST` 里一行 **`MSGL_STATUS` 结构化通道** `bd-playlist: <N>`（playlist
+     变化时一条），给客户端的进度条缩略图开同一条 playlist；另把 `current_playlist`
+     初始化成 -1（上游 `talloc_zero` 给 0，playlist 0 会被当成"没变"而漏报）。
+     纯日志/初始化，无播放行为变化。见下面「光盘 + 缩略图」。
   （`demux_playlist.c` 的补丁 2026-11-26 撤掉；`current_title` 兜底解析 2026-11-27 删除。）
 
 - **限制：BD-J 盘播"01xxx 副本 playlist"时 `current-edition` 只能是合成「Disc Menu」
@@ -1292,6 +1393,65 @@ slave 打开被我们那条"让 lavf 给 playlist 让路"的补丁拒掉 → **I
 
 - 老快照/老列表里的 `bd://mpls/N//dev` 条目**仍能播**（走 `bluray_stream_open` 的
   `mpls/<n>` 解析），只是它们各算"一条盘流"，与新的"一张盘一条"混在同一个播放列表里。
+- **光盘 + 同进程第二个 mpv（进度条缩略图）会崩：libdvdread 的进程级输入后端（2026-11-29 实测）**
+  - 现象：开着缩略图，打开一个 `.iso`（光盘镜像）→ SIGSEGV，栈 `dvdcss_seek ← UDFFindFile ←
+    DVDOpenFile ← ifoOpenVMGI ← open_s_internal(mpv 的 ifo_dvda) ← stream_create`，`rdi=0`、
+    fault addr `0x10`。与 VSR/GPU/`%U` 多选无关（单开一张盘也一样，只是窗口小）。
+  - 根因（库）：libdvdread **≤ 7.1.1** 把输入后端放在**进程级全局函数指针**
+    （`dvdinput_open/seek/read/title`，`dvdinput_setup()` 按盘类型改写）。本机 libdvdread 编译时
+    没有 DVD-Audio/CPXM 头（运行期日志 `DVD-Audio headers not present`），所以
+    `DVDOpenAudio()`（mpv 对 `.iso` 的自动探测）退回 **builtin** 后端（句柄里 `dvdcss == NULL`）；
+    同进程里任何一次 DVD-Video 打开（`DVDOpen`/dvdnav）会把全局指针切成 libdvdcss → 那个
+    builtin 句柄的下一次读 → `dvdcss_seek(NULL)`。
+  - 最小复现（不碰用户素材，顺序执行就崩）：`DVDOpenAudio(A)` → `DVDOpen(B)` →
+    `ifoOpenVMGI(A)` → rc=139（探针源码曾在 `build/scratch/dvdprobe/t2.c`）。
+  - 我们进程里的第二个使用者 = **进度条缩略图的第二个 libmpv 实例**（本地源是 eager load，
+    不需要悬停就会打开同一文件）。
+  - 上游已修（**未发版**）：`21ba2d46` *"move dvdinput global variables in the dvdread_t"*
+    （2026-08-05，7.1.1 之后；master 的 `dvd_input.c` 已是 `ctx->dvdinput_*`；libdvdnav/我们
+    的 libmpv 都 `NEEDED libdvdread.so.8`，ABI 不变）。libdvdread **没有运行期版本符号**，
+    所以补丁无法按"库修没修好"自动开关。
+  - 同进程里 libdvdread 的"当前后端"只有一份，**任何一次 open 都会改写它**，所有活着的句柄按它
+    解释：预览 open 会把主实例探测中的 builtin 句柄毒化；主实例 open（dvda 探测）会把预览的 css
+    句柄毒化。所以"预览日常静止"不安全，延迟打开也只是缩小窗口。
+  - 明确不可行：**只给第二实例关 dvda 探测**不够（对称方向还在）；**一视频一实例 + 切走即销毁**
+    也不够（自动进阶在主实例侧微秒级开始，客户端来不及先销毁）。
+  - **定案（2026-11-29）：预览实例永不打开光盘路径；蓝光走 `bd://mpls/<N>` 旁路。**
+    光盘这条路本身是死路（① 不预览）——但蓝光盘有第二条无需 libdvdread 的入口：同一条
+    playlist 直接由 libbluray 打开（`bd://mpls/<N>//<device>`），预览只解 m2ts，**不碰
+    libdvdread**，于是"两个 libdvdread 使用者"根本不存在，也就不用管谁先谁后
+    （播放列表自动进阶那条缺口随之消失）。DVD 没有 playlist 概念 → 维持"不预览"。
+    原决策空间（三选一）：① 预览实例不打开光盘；② 两个实例都 `--dvda-probe=no`（放弃
+    `.iso` 的 DVD-Audio 自动识别）；③ vendor 一份打上 `21ba2d46` 的 libdvdread。
+    **②的 overlay 选项已删除**（不再需要；删掉也就不再有"丢掉 DVD-Audio 识别"的代价），
+    ③ 仍未做。
+  - **落地（2026-11-29）**：
+    · mpv 侧：`stream_bluray.c` 在 `BD_EVENT_PLAYLIST` 变化时打 `MSGL_STATUS` 结构化行
+      `bd-playlist: <N>`（与滤镜的 `*-status:` 同一通道；客户端 `msg-level all=status`
+      收得到，`request_log_messages("status")` 也放行）。**不用属性**：那要 overlay
+      `player/command.c`（8.7k 行）+ `stream/stream.h` + `player/discnav.c` 三份，代价远超收益。
+    · 客户端：`main.cpp` 把行转到 `PlayerViewModel::onDiscPlaylist()`；`updatePreviewSource()`
+      里光盘只允许 `discPreviewSource()` 造出的 `bd://mpls/<N>/<device>`（`blurayDeviceFor()`
+      按 `bdmv_dir_stream_open` 的规则把 `.iso`/`BDMV`/含 `BDMV` 的目录归一成设备；
+      `bd://` 条目从 URL 里取设备）。`discMenuActive_` 期间不喂；**换源/换盘由 `path`
+      观察器统一 `forgetDiscPlaylist()`**（换盘三条路——打开/列表点击/`playlist-next|prev`
+      + 自动进阶——不都经过 `openFiles()`，漏一条就会拿旧盘的号开新盘：实测
+      `bd://mpls/5//<新盘>` → `Couldn't start playlist '00005'`）。**播放列表号是键**（`current-edition` 在 BD-J 盘上不可靠，
+      见上一条）；playlist 0 也合法（故 `current_playlist` 初值改成 -1）。
+    · `isDiscPath()` 必须**在主实例打开之前**认全光盘源（mpv 的 `file-format == "disc"`
+      要载入后才有）：`.iso`/BDMV/含 BDMV 目录、`VIDEO_TS.IFO`/含 `VIDEO_TS` 的目录、
+      `.ifo`、`bd:`/`br:`/`bluray:`/`dvd:`/`dvdnav:`/`dvda:` 协议。另加兜底
+      `discSource_ && !discLike` → 不喂（宁可不出图，也不让预览去开盘）。
+    · 已删除的半成品：`PreviewThumbnailer::dropDiscHandles()`、`discPreviewBlocked_`
+      时序门、预览实例的 `dvda-probe=no`、`src/mpv/options/options.h` +
+      `src/mpv/stream/stream_dvda.c` 两份 overlay。
+  - **已验证**：客户端 `loadfile bd://mpls/…` 的 origin 放行（`loadfile` 建的播放列表条目
+    是 `STREAM_ORIGIN_DIRECT`，`check_origin()` 对 DIRECT 放行任何来源；CLI 实测
+    `bd://mpls/1//nonexistent.iso` 走到 `[bd] Couldn't open Blu-ray device`）。
+  - **待实测（要一张盘/镜像）**：① 主实例打开时会真的打出 `bd-playlist:`（含 playlist 0）；
+    ② 预览实例在同一进程里开 `bd://mpls/<N>` 不崩、能取到帧；③ 光盘上的 seek 延迟与
+    首帧时间。光盘是**懒加载**（首次悬停才开第二条 playlist）：盘在播首播/菜单时不多开
+    reading 会话；代价是首次悬停要等这次打开。
 
 **概念边界（用户 2026-11-26 定，按上游理念）**：
 - **播放列表条目 = 一个实际文件**（或 URL）。title 与章节都**不进播放列表**：
@@ -1400,14 +1560,21 @@ slave 打开被我们那条"让 lavf 给 playlist 让路"的补丁拒掉 → **I
     规则每个第三方库都会报未捆绑）；`soname-compat.sh` 加黑名单——**libplacebo /
     libnvrtc / libcudart 禁止自动兼容链接**（跨 major 是静默不兼容，`ldd -r` 也
     查不出来），缺了就明确报错并建议用 full。
-  - **跨 major 的可见性（2026-10-26）**：去版本化后 NEEDED 里没有 major 了，而
+  - **跨 major 的可见性（2026-10-26）**：去版本化后 NEEDED 里没有 major 了（⚠ 当前构建是精确
+    soname，所以这条检查只在 `soname-compat.sh` 软链把别的 major 拉进来时才会触发），而
     跨 ffmpeg major **没有 ABI 承诺**（符号齐全 ≠ 结构体/语义一致，`ldd -r` 查不出来）。
     所以 `build_release.sh` 在 staging 里写 `lib/vsr-player/VSR-FFMPEG-MAJOR`
     （从 `$MPV_DIST/_build/libmpv.so.2` 的 NEEDED 读，注意 staging 早于 `needed_of()`
     定义 → 用 readelf 直读），`install.sh [6/6]` 拿它对照目标机实际
     `libavcodec.so.<N>` 的 SONAME：一致打 `✅ FFmpeg 主版本匹配`，不一致打 ⚠ 并提示
     "符号能对上不代表行为对，要确定性用 full 变体"（实测两支都验过）。
-  - **FFmpeg NEEDED 去版本化（2026-10-26，用户要求；standard 变体）**：
+  - **FFmpeg NEEDED 去版本化（2026-10-26，用户要求；standard 变体）——⚠ 当前构建里已不存在
+    （2026-11-29 审计）**：`d46ea88`（0.8.0 基座 rebase）把
+    `python3 scripts/rewrite-needed.py --ffmpeg …` 的调用删掉了（且 2026-11-29 实测证明它
+    对跨 major 本来就无效，见「失败兜底」节的符号版本命名空间一段）→ 0.8.0 起 standard 的
+    `libmpv.so.2` / `mpv-vsr` NEEDED 仍是精确 soname（`libavcodec.so.63`，实测 0.8.0 包与
+    staging 都是），`VSR-FFMPEG-MAJOR` 也一直没生成（2026-11-29 才补上生成逻辑）。下面的
+    机制描述是**历史设计**；要么恢复改写、要么把文档口径钉死成"精确 soname"。设计原意如下：
     `scripts/rewrite-needed.py` 在打包时把 `lib/vsr-player/libmpv.so.2` 和 `mpv-vsr`
     的 `DT_NEEDED` 从 `libavcodec.so.63` 改成 `libavcodec.so`（原地截短 .dynstr 里
     那个字符串），安装时由 `soname-compat.sh` 按**目标机实际版本**建

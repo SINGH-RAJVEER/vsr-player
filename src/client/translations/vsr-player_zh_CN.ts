@@ -489,52 +489,57 @@
 <context>
     <name>IdleScreen</name>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="108"/>
+        <location filename="../ui/IdleScreen.qml" line="112"/>
         <source>Cannot play</source>
         <translation>无法播放</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="107"/>
+        <location filename="../ui/IdleScreen.qml" line="111"/>
         <source>Empty folder</source>
         <translation>空文件夹</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="109"/>
+        <location filename="../ui/IdleScreen.qml" line="108"/>
+        <source>Opening…</source>
+        <translation>正在打开…</translation>
+    </message>
+    <message>
+        <location filename="../ui/IdleScreen.qml" line="113"/>
         <source>Drop files here</source>
         <translation>把文件拖到这里</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="117"/>
+        <location filename="../ui/IdleScreen.qml" line="121"/>
         <source>or open with</source>
         <translation>或使用下面的方式打开</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="129"/>
+        <location filename="../ui/IdleScreen.qml" line="133"/>
         <source>Open file…</source>
         <translation>打开文件…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="135"/>
+        <location filename="../ui/IdleScreen.qml" line="139"/>
         <source>Open folder…</source>
         <translation>打开文件夹…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="141"/>
+        <location filename="../ui/IdleScreen.qml" line="145"/>
         <source>Open URL…</source>
         <translation>打开 URL…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="148"/>
+        <location filename="../ui/IdleScreen.qml" line="152"/>
         <source>Retry</source>
         <translation>重试</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="155"/>
+        <location filename="../ui/IdleScreen.qml" line="159"/>
         <source>Continue last session</source>
         <translation>继续上次播放</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="155"/>
+        <location filename="../ui/IdleScreen.qml" line="159"/>
         <source>Space</source>
         <translation>空格</translation>
     </message>
@@ -550,135 +555,140 @@
 <context>
     <name>PlayerViewModel</name>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3373"/>
-        <location filename="../PlayerViewModel.cpp" line="3381"/>
+        <location filename="../PlayerViewModel.cpp" line="3479"/>
+        <location filename="../PlayerViewModel.cpp" line="3487"/>
         <source>Source</source>
         <translation>源</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3422"/>
+        <location filename="../PlayerViewModel.cpp" line="3528"/>
         <source>Output</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3454"/>
+        <location filename="../PlayerViewModel.cpp" line="3560"/>
         <source>VSR</source>
         <translation>超分</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3476"/>
+        <location filename="../PlayerViewModel.cpp" line="3582"/>
         <source>TrueHDR</source>
         <translation>TrueHDR</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3518"/>
+        <location filename="../PlayerViewModel.cpp" line="3624"/>
         <source>FRUC</source>
         <translation>插帧</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3540"/>
-        <location filename="../PlayerViewModel.cpp" line="3545"/>
+        <location filename="../PlayerViewModel.cpp" line="3646"/>
+        <location filename="../PlayerViewModel.cpp" line="3651"/>
         <source>Decoder</source>
         <translation>解码器</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3550"/>
+        <location filename="../PlayerViewModel.cpp" line="3656"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3552"/>
+        <location filename="../PlayerViewModel.cpp" line="3658"/>
         <source>Time</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3556"/>
+        <location filename="../PlayerViewModel.cpp" line="3662"/>
         <source>Frames</source>
         <translation>帧数</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3560"/>
+        <location filename="../PlayerViewModel.cpp" line="3666"/>
         <source>GPU</source>
         <translation>显卡</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3563"/>
+        <location filename="../PlayerViewModel.cpp" line="3669"/>
         <source>Audio</source>
         <translation>音频</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3714"/>
+        <location filename="../PlayerViewModel.cpp" line="3742"/>
+        <source>First run: compiling AI kernels…</source>
+        <translation>首次运行：正在编译 AI 内核…</translation>
+    </message>
+    <message>
+        <location filename="../PlayerViewModel.cpp" line="3826"/>
         <source>Out of video memory, playback stopped</source>
         <translation>显存不足，播放已停止</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3715"/>
+        <location filename="../PlayerViewModel.cpp" line="3827"/>
         <source>Playback stopped: graphics driver error</source>
         <translation>播放已停止：图形驱动错误</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3721"/>
+        <location filename="../PlayerViewModel.cpp" line="3833"/>
         <source>Possible cause: VFX settings too high / app VRAM leak</source>
         <translation>可能原因：VFX 参数过高 / 应用显存泄漏</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3723"/>
-        <location filename="../PlayerViewModel.cpp" line="3724"/>
+        <location filename="../PlayerViewModel.cpp" line="3835"/>
+        <location filename="../PlayerViewModel.cpp" line="3836"/>
         <source>See the log for details</source>
         <translation>详见日志</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3793"/>
+        <location filename="../PlayerViewModel.cpp" line="3905"/>
         <source>Unrecognized format</source>
         <translation>无法识别的格式</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3794"/>
+        <location filename="../PlayerViewModel.cpp" line="3906"/>
         <source>Nothing to play</source>
         <translation>没有可播放的内容</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3795"/>
+        <location filename="../PlayerViewModel.cpp" line="3907"/>
         <source>Could not load the file</source>
         <translation>无法载入文件</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3796"/>
+        <location filename="../PlayerViewModel.cpp" line="3908"/>
         <source>Not supported</source>
         <translation>不支持此格式</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3797"/>
+        <location filename="../PlayerViewModel.cpp" line="3909"/>
         <source>Audio output failed to start</source>
         <translation>音频输出初始化失败</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3798"/>
+        <location filename="../PlayerViewModel.cpp" line="3910"/>
         <source>Video output failed to start</source>
         <translation>视频输出初始化失败</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3799"/>
+        <location filename="../PlayerViewModel.cpp" line="3911"/>
         <source>Invalid request</source>
         <translation>无效的请求</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3800"/>
+        <location filename="../PlayerViewModel.cpp" line="3912"/>
         <source>Not implemented</source>
         <translation>尚未实现</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3801"/>
+        <location filename="../PlayerViewModel.cpp" line="3913"/>
         <source>Out of memory</source>
         <translation>内存不足</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3803"/>
+        <location filename="../PlayerViewModel.cpp" line="3915"/>
         <source>Could not open the stream</source>
         <translation>无法打开串流</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3804"/>
+        <location filename="../PlayerViewModel.cpp" line="3916"/>
         <source>Could not open the file</source>
         <translation>无法打开文件</translation>
     </message>
@@ -1145,54 +1155,54 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.qml" line="591"/>
+        <location filename="../main.qml" line="603"/>
         <source>Open media</source>
         <translation>打开媒体</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="603"/>
+        <location filename="../main.qml" line="615"/>
         <source>Audio files (*.mp3 *.flac *.wav *.ogg *.m4a)</source>
         <translation>音频文件 (*.mp3 *.flac *.wav *.ogg *.m4a)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="595"/>
-        <location filename="../main.qml" line="604"/>
+        <location filename="../main.qml" line="607"/>
+        <location filename="../main.qml" line="616"/>
         <source>Subtitle files (*.srt *.ass *.ssa *.vtt *.sub *.sbv)</source>
         <translation>字幕文件 (*.srt *.ass *.ssa *.vtt *.sub *.sbv)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="582"/>
+        <location filename="../main.qml" line="594"/>
         <source>Add folder to playlist</source>
         <translation>追加文件夹到播放列表</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="583"/>
+        <location filename="../main.qml" line="595"/>
         <source>Open folder</source>
         <translation>打开文件夹</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="596"/>
-        <location filename="../main.qml" line="605"/>
+        <location filename="../main.qml" line="608"/>
+        <location filename="../main.qml" line="617"/>
         <source>All files (*)</source>
         <translation>所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="598"/>
+        <location filename="../main.qml" line="610"/>
         <source>Media files (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv *.iso *.mp3 *.flac *.wav *.ogg *.m4a)</source>
         <translation>媒体文件 (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv *.iso *.mp3 *.flac *.wav *.ogg *.m4a)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="599"/>
+        <location filename="../main.qml" line="611"/>
         <source>Video files (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv)</source>
         <translation>视频文件 (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="602"/>
+        <location filename="../main.qml" line="614"/>
         <source>Blu-ray images (*.iso)</source>
         <translation>蓝光镜像 (*.iso)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="791"/>
+        <location filename="../main.qml" line="803"/>
         <source>请戴上眼镜观看</source>
         <translation>请戴上眼镜观看</translation>
     </message>

@@ -300,6 +300,10 @@ public:
     /// 滤镜的结构化失败行（`vfx-error: …`，见 vfx_fatal.h）→ 停播/禁用面板。
     /// 事件线程的日志回调经 QueuedConnection 调到 GUI 线程。
     Q_INVOKABLE void onVfxError(const QString &line);
+    /// 主实例当前播放的蓝光 playlist 号（stream_bluray.c 的 `bd-playlist: N`
+    /// 结构化行，每次 playlist 变化一条）。缩略图预览用它开同一条 playlist
+    /// （`bd://mpls/N//<device>`，纯 libbluray）；-1 = 不是蓝光。
+    Q_INVOKABLE void onDiscPlaylist(int playlist);
 
     /// 事件线程：MPV_EVENT_PLAYBACK_RESTART（一次 seek / 加载完成、目标帧已
     /// 显示）后调用。连续快进/快退门控的完成信号——**必须用这个事件，不能用
@@ -582,6 +586,9 @@ public:
     /// （用户 2026-11-15：菜单/播放列表/拖放打开任何源都应**立即播放**，
     ///  不管当前是不是暂停；只有显式 `--pause=yes` 例外。）
     void setStartPaused(bool on) { startPaused_ = on; }
+    /// 冷缓存预热期间调用：空状态卡进入 opening（1），文案说明在编译 AI 内核。
+    /// 载入被推迟到预热结束，这期间既不是 idle 也不是 playing（见 main.cpp）。
+    void notePrewarm();
     /// benchmark / 关闭开关：整个取帧功能停用（实例销毁）。
     void setPreviewEnabled(bool on);
     PreviewThumbnailer *thumbnailer() const { return preview_; }
@@ -974,7 +981,15 @@ private:
     QString loadErrorText(int code) const;
     /// 把 entryErrors_ 按当前列表顺序推给 PlaylistModel（失败条目打标）。
     void refreshPlaylistErrors();
+    /// 换源/换盘时作废 discPlaylist_（由 `path` 观察器统一调用，等主实例重新宣告）。
+    void forgetDiscPlaylist();
+    /// 蓝光缩略图的源：`bd://mpls/<当前 playlist>/<设备>`；空 = 不适用
+    ///（不是蓝光 / 还没收到 playlist 号 / 认不出设备）。**绝不返回光盘路径本身**。
+    QString discPreviewSource() const;
     int mediaPhase_ = 0;             ///< 见 mediaPhase Q_PROPERTY
+    /// 主实例正在播的蓝光 playlist 号（`bd-playlist:` 行，见 onDiscPlaylist）。
+    /// -1 = 不是蓝光（DVD 没有 playlist 概念）→ 预览实例不开这张盘。
+    int discPlaylist_ = -1;
     bool mediaPhaseIsFolder_ = false;   ///< failed 的条目是否目录（文案区分）
     QHash<QString, int> entryErrors_;   ///< 条目路径 → mpv 错误码（0/缺省 = 无）
     QHash<qint64, QString> entryPathById_;  ///< mpv playlist entry id → 路径
