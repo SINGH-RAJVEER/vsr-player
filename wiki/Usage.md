@@ -31,13 +31,16 @@ plus a margin below it) and hides again when it leaves.
   aspect ratio, loop mode, fullscreen, playlist.
 - **Progress bar hover** — a thumbnail of that position appears above the pointer, with the
   time on a black strip at its bottom and, when the source has chapters, the chapter name on
-  a half-transparent strip at the top. It works for local files and for network streams: the
-  player reuses the address and request headers it has already resolved, so hovering does
-  not run a second extraction (the first networked thumbnail is fetched on the first hover).
-  If no thumbnail can be produced, the bubble falls back to the time plus "Thumbnail
-  unavailable" and the next hover retries after a short cooldown. The panel is 192 logical
-  pixels wide and rendered at the display scale, so it stays sharp on HiDPI screens. Switch
-  it off in the menu (**Interface → Thumbnails**); hovering then shows the time only.
+  a half-transparent strip at the top. It works for local files, network streams, Blu-ray
+  (ISO/BDMV) and DVD: the player reuses the address and request headers it has already
+  resolved, so hovering does not run a second extraction (the first networked thumbnail is
+  fetched on the first hover, and it waits 0.5 s before opening a second connection so
+  sweeping the bar does not open a pile of them). If no thumbnail can be produced, the
+  bubble falls back to the time plus "Thumbnail unavailable" and the next hover retries
+  after a short cooldown. The panel is sized from its **short edge** (108 logical px, long
+  edge capped at 2.39:1) and rendered at the display scale, so it stays sharp on HiDPI
+  screens. The preview runs in a separate process: if it dies, only the thumbnails are lost.
+  Switch it off in the menu (**Interface → Thumbnails**); hovering then shows the time only.
 - **Right-click menu** (`Menu`, `Shift+F10` or `F10`) — groups, in this order: **File**
   (open file / folder / URL, delete the current file), **Playlist** (add file / folder,
   remove the current entry), **Preferences → Interface** (thumbnails, hide unavailable menu
@@ -186,6 +189,8 @@ Everything except the RIFE options can also be changed at runtime through `vf-co
 printf '{"command":["command","vf-command","truehdr","luminance","1000"]}\n' | socat - UNIX-CONNECT:/tmp/vsr-player.sock
 ```
 
-`mpv-vsr-wrapper.py` (browser integration, ff2mpv-style) exports Chrome cookies, extracts
-playlists via yt-dlp (YouTube/Bilibili/Niconico) and launches `mpv-vsr`. Personal-use tool,
-not shipped in the release tarball.
+`src/scripts/vsr-player-wrapper-for-ff2mpv.py` (browser integration, ff2mpv-style) exports
+Chrome cookies, resolves playlists via yt-dlp (YouTube/Bilibili/Niconico), hands them to the
+player as `--playlist=-` over stdin and reads the player's terminal output to report failures.
+It is an optional personal utility: no installer copies it and it is not in the release
+tarballs — point ff2mpv-rust's `player_command` at your own copy.

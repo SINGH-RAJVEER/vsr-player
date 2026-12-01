@@ -26,10 +26,11 @@ vsr-player                            # restore the last playlist, load nothing
 - **底栏** —— 进度/跳转、播放/暂停、上一个/下一个、停止、音量、画质（缩放、VSR 画质、降噪、插帧、
   SDR→HDR10）、硬件/软件解码切换、倍速、宽高比、循环模式、全屏、播放列表。
 - **进度条悬停** —— 指针上方会显示该位置的缩略图，时间位于其底部的黑条上；片源有章节时，章节名显示在顶部的
-  半透明条上。本地文件与网络流都支持：播放器复用已经解析好的地址和请求头，所以悬停不会二次提取（联网缩略图在
-  首次悬停时抓取）。无法生成缩略图时，气泡回退为时间加「缩略图不可用」，下次悬停会在短暂冷却后重试。面板宽
-  192 逻辑像素，按显示缩放渲染，因此在 HiDPI 屏幕上依然清晰。可在菜单中关闭（**Interface → Thumbnails**）；
-  关闭后悬停只显示时间。
+  半透明条上。本地文件、网络流、蓝光（ISO/BDMV）与 DVD 都支持：播放器复用已经解析好的地址和请求头，所以
+  悬停不会二次提取（联网缩略图在首次悬停时抓取，且先等 0.5 秒再开第二条连接，扫过进度条不会连开一堆连接）。
+  无法生成缩略图时，气泡回退为时间加「缩略图不可用」，下次悬停会在短暂冷却后重试。面板按**短边** 108 逻辑
+  像素定尺寸（长边最多 2.39:1），按显示缩放渲染，因此在 HiDPI 屏幕上依然清晰。预览跑在独立进程里，它崩了只
+  影响缩略图，不会带走播放器。可在菜单中关闭（**Interface → Thumbnails**）；关闭后悬停只显示时间。
 - **右键菜单**（`Menu`、`Shift+F10` 或 `F10`）—— 按以下顺序分组：**File**（打开文件 / 文件夹 / URL，
   删除当前文件）、**Playlist**（添加文件 / 文件夹，移除当前条目）、**Preferences → Interface**（缩略图、
   隐藏不可用菜单项、显示 3D 菜单区块）、**Tracks**（视频轨道与网络流、音频、字幕（含加载外部文件）、字幕
@@ -167,5 +168,7 @@ mpv-vsr --hwdec=auto --vf=hwup,vsr:scale=2,truehdr:enable=yes:luminance=650,vfg:
 printf '{"command":["command","vf-command","truehdr","luminance","1000"]}\n' | socat - UNIX-CONNECT:/tmp/vsr-player.sock
 ```
 
-`mpv-vsr-wrapper.py`（浏览器集成，ff2mpv 风格）导出 Chrome cookies，通过 yt-dlp 提取播放列表
-（YouTube/Bilibili/Niconico）并启动 `mpv-vsr`。属个人使用工具，不随发布压缩包分发。
+`src/scripts/vsr-player-wrapper-for-ff2mpv.py`（浏览器集成，ff2mpv 风格）导出 Chrome cookies，
+通过 yt-dlp 解析播放列表（YouTube/Bilibili/Niconico），以 `--playlist=-` 交给播放器（stdin），
+并读播放器的终端输出来报告失败。属**可选个人 util**：没有安装脚本会复制它，也不在发布压缩包里
+——把 ff2mpv-rust 的 `player_command` 指到你自己的那份即可。
