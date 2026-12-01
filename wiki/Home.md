@@ -25,6 +25,29 @@ shared with mpv.
 
 ## Recent additions
 
+### 0.8.2
+
+- **The seek bar is rebuilt on mpv's OSC semantics** — the clickable band is the whole 14 px strip
+  and grows upwards to 30 px on hover, so it can be grabbed from the very edge of the bottom bar
+  without stealing clicks from the button row below. Press jumps exactly to that point, dragging
+  scrubs with keyframe seeks (mpv coalesces them), releasing lands exactly once more, and the wheel
+  seeks ±10 s. A small accent-coloured caret above the knob marks where the pointer maps to.
+- **Click the picture to play/pause**, as in mpv. The centre icon is a plain status indicator now —
+  no click target, no hover highlight — and clicking anywhere that is not UI toggles playback,
+  including on the glasses screen in 3D. Clicking a popup or panel (including its padding and the
+  gaps between rows) is never treated as a click on the picture.
+- **Fixed: the hover thumbnail did not show the frame under the pointer** — the preview cached per
+  2 s bucket and captured the picture before its exact seek had finished, so it often showed a
+  keyframe near that bucket's start (2.4 s off on the test content) and could stay on it after the
+  pointer stopped. Each request now lands on the pointer's own time.
+- **Fixed: the first thumbnail after switching videos was still the previous video's** — a source
+  change (and closing the panel) now clears the picture, so the panel stays blank until the new
+  source delivers its frame.
+- **Fixed: a playlist row's full-path tooltip was clipped by the playlist panel** — tooltips now sit
+  above every panel.
+- **Colours are defined once**: every QML colour comes from a single `Theme` singleton by role, with
+  two visible unifications (the centre button uses the shared white control veils, the playlist
+  scrollbar is one thumb plus opacity).
 ### 0.8.1
 
 - **Thumbnail previews run in a separate process now, for every source** — local files, network
@@ -48,29 +71,6 @@ shared with mpv.
 - **Also**: multi-select in Dolphin starts a single instance (`%U`); `.iso` can be opened with the
   player from "Open with" (no default takeover); one clock format (`h:mm:ss` / `m:ss`); the
   software-only tooltip no longer claims "no CUDA".
-
-### 0.8.0
-
-- **mpv 0.42.0 base + upstream's disc model** — a disc is one playlist entry and its titles
-  are mpv editions ("Title" panel in the menu). Playlists listing one `bd://` entry per title
-  from 0.7.x no longer work; reopen the ISO.
-- **Fixed: VRAM grew until the AI engines could no longer load** (13.2 GB measured) —
-  TrueHDR rebuilt its engine on every size change and seek; it now swaps images in place and
-  keeps the engine across seeks.
-- **Fixed: interpolation/upscaling/SDR→HDR10 were silently dead** (filters compiled but not
-  registered, so mpv dropped the whole chain); a rejected chain is now logged.
-- **Fixed: deinterlace "force → auto" stayed on**, which kept a progressive source at the
-  field rate and a ×2 interpolation permanently above its cap.
-- **Quality shortcuts** `Ctrl+1…4`, `Ctrl+0`, `Ctrl+Shift+1…4`, `Ctrl+Shift+0`, `Ctrl+H`
-  with a toast for every change (`Ctrl+0` no longer resets the subtitle delay — that is
-  `Ctrl+Alt+Z`).
-- **OSD split into Source / Output / TrueHDR rows**, all VFX status segments carry the cost.
-- **Context menu can hide the 3D block** (Preferences → Interface) and **scrolls** when it is
-  taller than the window.
-- **Explicit cards for out-of-VRAM and driver errors**; `--no-rtx` source builds for machines
-  without an NVIDIA GPU.
-
-Older releases are on the [releases page](https://github.com/zhangmq/vsr-player/releases).
 
 ## Screenshots
 

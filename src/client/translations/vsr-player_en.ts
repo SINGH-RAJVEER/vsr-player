@@ -40,117 +40,117 @@
 <context>
     <name>BottomBar</name>
     <message>
-        <location filename="../ui/BottomBar.qml" line="104"/>
+        <location filename="../ui/BottomBar.qml" line="117"/>
         <source>Previous (B)</source>
         <translation>Previous (B)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="107"/>
+        <location filename="../ui/BottomBar.qml" line="120"/>
         <source>Pause (Space)</source>
         <translation>Pause (Space)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="107"/>
+        <location filename="../ui/BottomBar.qml" line="120"/>
         <source>Play (Space)</source>
         <translation>Play (Space)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="109"/>
+        <location filename="../ui/BottomBar.qml" line="122"/>
         <source>Next (N)</source>
         <translation>Next (N)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="111"/>
+        <location filename="../ui/BottomBar.qml" line="124"/>
         <source>Stop</source>
         <translation>Stop</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="132"/>
+        <location filename="../ui/BottomBar.qml" line="145"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="138"/>
+        <location filename="../ui/BottomBar.qml" line="151"/>
         <source>Quality</source>
         <translation>Quality</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="136"/>
+        <location filename="../ui/BottomBar.qml" line="149"/>
         <source>Quality (AI unavailable on this GPU)</source>
         <translation>Quality (AI unavailable on this GPU)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="143"/>
+        <location filename="../ui/BottomBar.qml" line="156"/>
         <source>HW</source>
         <translation>HW</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="143"/>
+        <location filename="../ui/BottomBar.qml" line="156"/>
         <source>SW</source>
         <translation>SW</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="149"/>
+        <location filename="../ui/BottomBar.qml" line="162"/>
         <source>Software decoding only</source>
         <translation>Software decoding only</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="148"/>
+        <location filename="../ui/BottomBar.qml" line="161"/>
         <source>Switch to SW decode</source>
         <translation>Switch to SW decode</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="137"/>
+        <location filename="../ui/BottomBar.qml" line="150"/>
         <source>Quality (VFX unavailable)</source>
         <translation>Quality (VFX unavailable)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="148"/>
+        <location filename="../ui/BottomBar.qml" line="161"/>
         <source>Switch to HW decode</source>
         <translation>Switch to HW decode</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="151"/>
+        <location filename="../ui/BottomBar.qml" line="164"/>
         <source>Speed</source>
         <translation>Speed</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="151"/>
+        <location filename="../ui/BottomBar.qml" line="164"/>
         <source>Playback speed</source>
         <translation>Playback speed</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="155"/>
+        <location filename="../ui/BottomBar.qml" line="168"/>
         <source>Aspect ratio</source>
         <translation>Aspect ratio</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="165"/>
+        <location filename="../ui/BottomBar.qml" line="178"/>
         <source>Loop file</source>
         <translation>Loop file</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="166"/>
+        <location filename="../ui/BottomBar.qml" line="179"/>
         <source>Loop playlist</source>
         <translation>Loop playlist</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="166"/>
+        <location filename="../ui/BottomBar.qml" line="179"/>
         <source>No loop</source>
         <translation>No loop</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="169"/>
+        <location filename="../ui/BottomBar.qml" line="182"/>
         <source>Exit fullscreen</source>
         <translation>Exit fullscreen</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="169"/>
+        <location filename="../ui/BottomBar.qml" line="182"/>
         <source>Fullscreen</source>
         <translation>Fullscreen</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="171"/>
+        <location filename="../ui/BottomBar.qml" line="184"/>
         <source>Playlist (P)</source>
         <translation>Playlist (P)</translation>
     </message>
@@ -484,57 +484,57 @@
 <context>
     <name>IdleScreen</name>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="112"/>
+        <location filename="../ui/IdleScreen.qml" line="113"/>
         <source>Cannot play</source>
         <translation>Cannot play</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="111"/>
+        <location filename="../ui/IdleScreen.qml" line="112"/>
         <source>Empty folder</source>
         <translation>Empty folder</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="108"/>
+        <location filename="../ui/IdleScreen.qml" line="109"/>
         <source>Opening…</source>
         <translation>Opening…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="113"/>
+        <location filename="../ui/IdleScreen.qml" line="114"/>
         <source>Drop files here</source>
         <translation>Drop files here</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="121"/>
+        <location filename="../ui/IdleScreen.qml" line="122"/>
         <source>or open with</source>
         <translation>or open with</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="133"/>
+        <location filename="../ui/IdleScreen.qml" line="134"/>
         <source>Open file…</source>
         <translation>Open file…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="139"/>
+        <location filename="../ui/IdleScreen.qml" line="140"/>
         <source>Open folder…</source>
         <translation>Open folder…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="145"/>
+        <location filename="../ui/IdleScreen.qml" line="146"/>
         <source>Open URL…</source>
         <translation>Open URL…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="152"/>
+        <location filename="../ui/IdleScreen.qml" line="153"/>
         <source>Retry</source>
         <translation>Retry</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="159"/>
+        <location filename="../ui/IdleScreen.qml" line="160"/>
         <source>Continue last session</source>
         <translation>Continue last session</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="159"/>
+        <location filename="../ui/IdleScreen.qml" line="160"/>
         <source>Space</source>
         <translation>Space</translation>
     </message>
@@ -542,7 +542,7 @@
 <context>
     <name>ParamSliderRow</name>
     <message>
-        <location filename="../ui/components/ParamSliderRow.qml" line="70"/>
+        <location filename="../ui/components/ParamSliderRow.qml" line="71"/>
         <source>Reset</source>
         <translation>Reset</translation>
     </message>
@@ -608,140 +608,140 @@
         <translation>120 fps</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3565"/>
-        <location filename="../PlayerViewModel.cpp" line="3573"/>
+        <location filename="../PlayerViewModel.cpp" line="3582"/>
+        <location filename="../PlayerViewModel.cpp" line="3590"/>
         <source>Source</source>
         <translation>Source</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3614"/>
+        <location filename="../PlayerViewModel.cpp" line="3631"/>
         <source>Output</source>
         <translation>Output</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3646"/>
+        <location filename="../PlayerViewModel.cpp" line="3663"/>
         <source>VSR</source>
         <translation>VSR</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3668"/>
+        <location filename="../PlayerViewModel.cpp" line="3685"/>
         <source>TrueHDR</source>
         <translation>TrueHDR</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3710"/>
+        <location filename="../PlayerViewModel.cpp" line="3727"/>
         <source>FRUC</source>
         <translation>FRUC</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3732"/>
-        <location filename="../PlayerViewModel.cpp" line="3737"/>
+        <location filename="../PlayerViewModel.cpp" line="3749"/>
+        <location filename="../PlayerViewModel.cpp" line="3754"/>
         <source>Decoder</source>
         <translation>Decoder</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3742"/>
+        <location filename="../PlayerViewModel.cpp" line="3759"/>
         <source>Speed</source>
         <translation>Speed</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3744"/>
+        <location filename="../PlayerViewModel.cpp" line="3761"/>
         <source>Time</source>
         <translation>Time</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3748"/>
+        <location filename="../PlayerViewModel.cpp" line="3765"/>
         <source>Frames</source>
         <translation>Frames</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3752"/>
+        <location filename="../PlayerViewModel.cpp" line="3769"/>
         <source>GPU</source>
         <translation>GPU</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3755"/>
+        <location filename="../PlayerViewModel.cpp" line="3772"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3832"/>
+        <location filename="../PlayerViewModel.cpp" line="3849"/>
         <source>First run: compiling AI kernels…</source>
         <translation>First run: compiling AI kernels…</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3916"/>
+        <location filename="../PlayerViewModel.cpp" line="3933"/>
         <source>Out of video memory, playback stopped</source>
         <translation>Out of video memory, playback stopped</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3917"/>
+        <location filename="../PlayerViewModel.cpp" line="3934"/>
         <source>Playback stopped: graphics driver error</source>
         <translation>Playback stopped: graphics driver error</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3923"/>
+        <location filename="../PlayerViewModel.cpp" line="3940"/>
         <source>Possible cause: VFX settings too high / app VRAM leak</source>
         <translation>Possible cause: VFX settings too high / app VRAM leak</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3925"/>
-        <location filename="../PlayerViewModel.cpp" line="3926"/>
+        <location filename="../PlayerViewModel.cpp" line="3942"/>
+        <location filename="../PlayerViewModel.cpp" line="3943"/>
         <source>See the log for details</source>
         <translation>See the log for details</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3995"/>
+        <location filename="../PlayerViewModel.cpp" line="4012"/>
         <source>Unrecognized format</source>
         <translation>Unrecognized format</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3996"/>
+        <location filename="../PlayerViewModel.cpp" line="4013"/>
         <source>Nothing to play</source>
         <translation>Nothing to play</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3997"/>
+        <location filename="../PlayerViewModel.cpp" line="4014"/>
         <source>Could not load the file</source>
         <translation>Could not load the file</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3998"/>
+        <location filename="../PlayerViewModel.cpp" line="4015"/>
         <source>Not supported</source>
         <translation>Not supported</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3999"/>
+        <location filename="../PlayerViewModel.cpp" line="4016"/>
         <source>Audio output failed to start</source>
         <translation>Audio output failed to start</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4000"/>
+        <location filename="../PlayerViewModel.cpp" line="4017"/>
         <source>Video output failed to start</source>
         <translation>Video output failed to start</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4001"/>
+        <location filename="../PlayerViewModel.cpp" line="4018"/>
         <source>Invalid request</source>
         <translation>Invalid request</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4002"/>
+        <location filename="../PlayerViewModel.cpp" line="4019"/>
         <source>Not implemented</source>
         <translation>Not implemented</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4003"/>
+        <location filename="../PlayerViewModel.cpp" line="4020"/>
         <source>Out of memory</source>
         <translation>Out of memory</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4005"/>
+        <location filename="../PlayerViewModel.cpp" line="4022"/>
         <source>Could not open the stream</source>
         <translation>Could not open the stream</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4006"/>
+        <location filename="../PlayerViewModel.cpp" line="4023"/>
         <source>Could not open the file</source>
         <translation>Could not open the file</translation>
     </message>
@@ -749,22 +749,22 @@
 <context>
     <name>PlaylistPanel</name>
     <message>
-        <location filename="../ui/PlaylistPanel.qml" line="36"/>
+        <location filename="../ui/PlaylistPanel.qml" line="39"/>
         <source>Playlist</source>
         <translation>Playlist</translation>
     </message>
     <message>
-        <location filename="../ui/PlaylistPanel.qml" line="48"/>
+        <location filename="../ui/PlaylistPanel.qml" line="51"/>
         <source>Clear playlist</source>
         <translation>Clear playlist</translation>
     </message>
     <message>
-        <location filename="../ui/PlaylistPanel.qml" line="162"/>
+        <location filename="../ui/PlaylistPanel.qml" line="166"/>
         <source> (empty folder)</source>
         <translation> (empty folder)</translation>
     </message>
     <message>
-        <location filename="../ui/PlaylistPanel.qml" line="163"/>
+        <location filename="../ui/PlaylistPanel.qml" line="167"/>
         <source> (unplayable)</source>
         <translation> (unplayable)</translation>
     </message>
@@ -865,7 +865,7 @@
 <context>
     <name>SeekPreview</name>
     <message>
-        <location filename="../ui/SeekPreview.qml" line="53"/>
+        <location filename="../ui/SeekPreview.qml" line="64"/>
         <source>Thumbnail unavailable</source>
         <translation>Thumbnail unavailable</translation>
     </message>
@@ -873,12 +873,12 @@
 <context>
     <name>SegToggle</name>
     <message>
-        <location filename="../ui/components/SegToggle.qml" line="9"/>
+        <location filename="../ui/components/SegToggle.qml" line="10"/>
         <source>Off</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../ui/components/SegToggle.qml" line="10"/>
+        <location filename="../ui/components/SegToggle.qml" line="11"/>
         <source>On</source>
         <translation>On</translation>
     </message>
@@ -899,102 +899,102 @@
 <context>
     <name>StereoHotkeyHelp</name>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="54"/>
+        <location filename="../StereoHotkeyHelp.qml" line="58"/>
         <source>HotKeys</source>
         <translation>HotKeys</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="70"/>
+        <location filename="../StereoHotkeyHelp.qml" line="74"/>
         <source>Toggle HotKeys Help</source>
         <translation>Toggle HotKeys Help</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="75"/>
+        <location filename="../StereoHotkeyHelp.qml" line="79"/>
         <source>Side-by-Side</source>
         <translation>Side-by-Side</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="75"/>
+        <location filename="../StereoHotkeyHelp.qml" line="79"/>
         <source>Top-and-Bottom</source>
         <translation>Top-and-Bottom</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="82"/>
+        <location filename="../StereoHotkeyHelp.qml" line="86"/>
         <source>Normal Eyes</source>
         <translation>Normal Eyes</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="82"/>
+        <location filename="../StereoHotkeyHelp.qml" line="86"/>
         <source>Swapped Eyes</source>
         <translation>Swapped Eyes</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="83"/>
+        <location filename="../StereoHotkeyHelp.qml" line="87"/>
         <source>Left Eye</source>
         <translation>Left Eye</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="83"/>
+        <location filename="../StereoHotkeyHelp.qml" line="87"/>
         <source>Right Eye</source>
         <translation>Right Eye</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="90"/>
+        <location filename="../StereoHotkeyHelp.qml" line="94"/>
         <source>Full</source>
         <translation>Full</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="90"/>
+        <location filename="../StereoHotkeyHelp.qml" line="94"/>
         <source>Half</source>
         <translation>Half</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="100"/>
+        <location filename="../StereoHotkeyHelp.qml" line="104"/>
         <source>Play / Pause</source>
         <translation>Play / Pause</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="105"/>
+        <location filename="../StereoHotkeyHelp.qml" line="109"/>
         <source>Seek -5s</source>
         <translation>Seek -5s</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="110"/>
+        <location filename="../StereoHotkeyHelp.qml" line="114"/>
         <source>Seek +5s</source>
         <translation>Seek +5s</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="115"/>
+        <location filename="../StereoHotkeyHelp.qml" line="119"/>
         <source>Seek -10s</source>
         <translation>Seek -10s</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="120"/>
+        <location filename="../StereoHotkeyHelp.qml" line="124"/>
         <source>Seek +10s</source>
         <translation>Seek +10s</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="125"/>
+        <location filename="../StereoHotkeyHelp.qml" line="129"/>
         <source>Volume up</source>
         <translation>Volume up</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="130"/>
+        <location filename="../StereoHotkeyHelp.qml" line="134"/>
         <source>Volume down</source>
         <translation>Volume down</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="135"/>
+        <location filename="../StereoHotkeyHelp.qml" line="139"/>
         <source>No override</source>
         <translation>No override</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="143"/>
+        <location filename="../StereoHotkeyHelp.qml" line="147"/>
         <source>Previous</source>
         <translation>Previous</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="148"/>
+        <location filename="../StereoHotkeyHelp.qml" line="152"/>
         <source>Next</source>
         <translation>Next</translation>
     </message>
@@ -1002,22 +1002,22 @@
 <context>
     <name>StereoMessage</name>
     <message>
-        <location filename="../ui/StereoMessage.qml" line="23"/>
+        <location filename="../ui/StereoMessage.qml" line="24"/>
         <source>Per-eye aspect %1</source>
         <translation>Per-eye aspect %1</translation>
     </message>
     <message>
-        <location filename="../ui/StereoMessage.qml" line="24"/>
+        <location filename="../ui/StereoMessage.qml" line="25"/>
         <source>Aspect %1</source>
         <translation>Aspect %1</translation>
     </message>
     <message>
-        <location filename="../ui/StereoMessage.qml" line="31"/>
+        <location filename="../ui/StereoMessage.qml" line="32"/>
         <source>Per-eye aspect: no override</source>
         <translation>Per-eye aspect: no override</translation>
     </message>
     <message>
-        <location filename="../ui/StereoMessage.qml" line="31"/>
+        <location filename="../ui/StereoMessage.qml" line="32"/>
         <source>Aspect: no override</source>
         <translation>Aspect: no override</translation>
     </message>
@@ -1063,7 +1063,7 @@
 <context>
     <name>TopBar</name>
     <message>
-        <location filename="../ui/TopBar.qml" line="34"/>
+        <location filename="../ui/TopBar.qml" line="40"/>
         <source>VSR Player</source>
         <translation>VSR Player</translation>
     </message>
@@ -1150,54 +1150,54 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.qml" line="606"/>
+        <location filename="../main.qml" line="625"/>
         <source>Open media</source>
         <translation>Open media</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="618"/>
+        <location filename="../main.qml" line="637"/>
         <source>Audio files (*.mp3 *.flac *.wav *.ogg *.m4a)</source>
         <translation>Audio files (*.mp3 *.flac *.wav *.ogg *.m4a)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="610"/>
-        <location filename="../main.qml" line="619"/>
+        <location filename="../main.qml" line="629"/>
+        <location filename="../main.qml" line="638"/>
         <source>Subtitle files (*.srt *.ass *.ssa *.vtt *.sub *.sbv)</source>
         <translation>Subtitle files (*.srt *.ass *.ssa *.vtt *.sub *.sbv)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="597"/>
+        <location filename="../main.qml" line="616"/>
         <source>Add folder to playlist</source>
         <translation>Add folder to playlist</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="598"/>
+        <location filename="../main.qml" line="617"/>
         <source>Open folder</source>
         <translation>Open folder</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="611"/>
-        <location filename="../main.qml" line="620"/>
+        <location filename="../main.qml" line="630"/>
+        <location filename="../main.qml" line="639"/>
         <source>All files (*)</source>
         <translation>All files (*)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="613"/>
+        <location filename="../main.qml" line="632"/>
         <source>Media files (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv *.iso *.mp3 *.flac *.wav *.ogg *.m4a)</source>
         <translation>Media files (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv *.iso *.mp3 *.flac *.wav *.ogg *.m4a)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="614"/>
+        <location filename="../main.qml" line="633"/>
         <source>Video files (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv)</source>
         <translation>Video files (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="617"/>
+        <location filename="../main.qml" line="636"/>
         <source>Blu-ray images (*.iso)</source>
         <translation>Blu-ray images (*.iso)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="806"/>
+        <location filename="../main.qml" line="825"/>
         <source>请戴上眼镜观看</source>
         <translation>Please put on your glasses</translation>
     </message>

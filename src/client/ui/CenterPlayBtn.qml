@@ -1,30 +1,30 @@
 import QtQuick
+import "components"
 
+/// Centre status icon: shows the play/pause glyph for the current state.
+/// It is deliberately **not interactive** (user 2026-12-01): clicking anywhere on
+/// the picture toggles playback (main.qml's `videoClickArea`), so the icon must
+/// neither swallow events nor look pressable — no MouseArea, no hover/pressed
+/// state, no pointing-hand cursor. Events fall straight through it.
 Item {
     id: root
     property bool playing: false
     property bool overlaysVisible: true
-    signal clicked()
 
     Rectangle {
         id: centerPlayBtn
         width: 72; height: 72; radius: 36
         x: (parent.width - width) / 2; y: (parent.height - height) / 2
-        color: cpHover.hovered ? (cpMouse.pressed ? "#55000000" : "#44000000") : "#33000000"
+        // Single static veil (was three hover/press levels while it was a button).
+        color: Theme.controlBase
         opacity: (!root.playing || root.overlaysVisible) ? 1.0 : 0.0
         Behavior on opacity { OpacityAnimator { duration: 200 } }
 
         Text {
             anchors.centerIn: parent
             font.family: iconFont; font.pixelSize: 36
-            text: root.playing ? "󰏤" : "󰐊"; color: "#ffffff"   // 暂停→播放箭头；播放中→暂停条（overlaysVisible 时可见）
+            text: root.playing ? "󰏤" : "󰐊"; color: Theme.textStrong   // playing → pause bars, paused → play arrow
             renderType: Text.NativeRendering
         }
-        MouseArea {
-            id: cpMouse; anchors.fill: parent
-            cursorShape: Qt.PointingHandCursor; hoverEnabled: true
-            onClicked: root.clicked()
-        }
-        HoverHandler { id: cpHover }
     }
 }

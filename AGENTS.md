@@ -30,11 +30,30 @@ Linux 桌面视频播放器：**NVIDIA VFX SDK 实时 AI 超分 / 插帧 / SDR�
    项目里没有的形态**先和用户沟通**，不要自行发明；"仅调配色"就是只动颜色，不要顺手改几何/交互。
    ⚠ **弹窗一律不加背景遮罩**（用户 2026-10-18 要求）：`PopupBase` 里 `Overlay.modal: Item {}` ——
    调参弹窗必须随时能看到画面效果，半透明调暗层会干扰判断；`modal: true`（挡外部点击）保留。
+   ⚠ **弹窗的点击不能漏到窗口的"画面点击热区"**（2026-12-01，用户报"关右键菜单顺手把播放切成
+   暂停"）。两条规则：① **弹窗自己的表面**（背景/内边距/行间空白）用 background 里的 MouseArea
+   吃掉点击（`PopupBase`、`ContextMenu` 主面板与二级面板、`PlaylistPanel` 各一处）；
+   ② **点外部关窗的那一下**用一次性标记吞掉——Qt 在把 press 交给下面 item 之前就关掉了弹窗
+   （`qquickpopup.cpp: handlePress → tryClose → blockInput`），按下时 `popups.anyOpen` 已是 false，
+   所以由 `PopupRegistry::closed` 同步打标记，`videoClickArea` 在 onPressed 里拒掉本次按压。
+   ⚠ **不要为此把弹窗改成 `modal: true`**（2026-12-01 复核）：Qt 的 `blockInput()` 连 hover 一起挡，
+   而且所有弹窗会变成"点一下只关窗"的墙——音量弹窗开着时点画质按钮、调参时拖进度条都要按两次。
+   `modal: true` 只用于 About/Url/TrueHDR 高级弹框这类确实要独占输入的场景（它们靠空 Item 遮罩
+   保持"不压暗画面"）。
    ⚠ **码点写成字面字符**：`\uXXXX` 只吃 **4 位**十六进制，而 MDI 码点普遍 > 0xFFFF
    （`mdi-tune` = U+F062E）→ 写 `"\uF062E"` 会解析成 U+F062 + 字母 "E"（现象：按钮里
    一个豆腐块 + E）。查图标用 `docs/icon-cheatsheet.html`（MDI v7.4.47 全表，可搜索/复制字形）。
    ⚠ **组件宽度按内容算**：`SegToggle` 内部是两个 56 宽按钮（+6 间距 = 118），调用处写
    `width: 88` 会让视觉内容**溢出到相邻控件**（实测：高级图标按钮与开关重叠）。
+   ⚠ **非矩形图形用 `Canvas` 画，不要引 `QtQuick.Shapes`**（2026-12-01）：Shapes 是**可选**
+   QML 模块（Debian 等发行版单独分包 `qml6-module-qtquick-shapes`），standard 包依赖系统 Qt，
+   引它等于给用户加一条装不上就整窗白屏的依赖；Canvas 属于 QtQuick 本体（`import QtQuick`
+   即得）。先例 = 进度条悬停的三角箭头（`ui/ProgressSlider.qml`，10×5，`antialiasing: true`）。
+   ⚠ **QML 的目录 import 相对**当前文件**解析**（2026-12-01 踩过）：`src/client/ui/*.qml` 写
+   `import "components"` 对（同目录下有 `components/`），但 `src/client/` 下的文件必须写
+   `import "ui/components"`——写错不会编译失败，而是运行期 `module "components" is not
+   installed` → **整个组件加载不出来**（3D 热键帮助面板就这么整块消失，OSD 还照常显示，
+   看着像"被别的层挡住"）。`precommit.sh` 的 qmllint 步骤已把这类 import 错误列入致命项。
    ⚠ **弹窗里不写说明文案**（用户 2026-10-18）：项目其它选项也都没有解释性文字——
    只留控件标签/标题/单位；"SDK default xx"、"following panel"、状态解释句这类全部去掉，
    参数含义与默认值写在代码注释/文档里。tooltip 也保持项目风格的一句话（如 "Advanced"）。
@@ -110,6 +129,10 @@ Linux 桌面视频播放器：**NVIDIA VFX SDK 实时 AI 超分 / 插帧 / SDR�
    - **不写内部实现细节与"丑事"**（用户 2026-10-27 明确要求）：发版说明只写用户能感知的
      行为、结果与限制；Popup 生命周期、换屏 hack、shader 判眼方式这类实现坑一律不写，
      留在代码注释 / AGENTS / `docs/` 里。
+   - **每条"修复"必须能在上一个 tag 上复现**（2026-12-02 用户纠正）：实现新功能过程中自己
+     踩的坑不是修复（0.8.2 就把"关弹窗顺手暂停""点进度条跳一下"写成了修复，而 0.8.1 点画面
+     根本没有行为）。新功能带来的行为写进"新功能"一节，用陈述句；只有 `git checkout v<prev>`
+     能复现的才放进"修复"。详见 `docs/memory/release-notes-scope.md`。
    - 写"包结构变化"时以**产物**为准（`build/release-staging/COMPONENTS.md`、`tar -tJf` 列目录），
      不要照抄上一版 README 的表格（0.5.0 就踩过：薄包改造后旧 README 还写着"自带 FFmpeg ×7"）。
 
@@ -476,6 +499,37 @@ Linux 桌面视频播放器：**NVIDIA VFX SDK 实时 AI 超分 / 插帧 / SDR�
 - **输出**：`IMGFMT_X2BGR10` + `pl_color_space_hdr10` + `hdr.max_luma = Luminance`（对齐 mpv `vf_d3d11vpp.c`）；上变换生效时给合成器的内容峰值也用该 Luminance。成本 4K ≈ 4.9–5.8 ms/源帧。
 - **UI**：`QualityPopup` 只放开关 + Advanced（`mdi-tune`）→ `TrueHdrAdvancedPopup` 四条 slider + Reset、Debanding 两态；Reset = SDK 默认，Luminance 例外（回面板峰值）；Luminance 有 Auto/Manual 覆盖（Auto 跟面板）。持久化键 `upHdrEnabled/LumOverride/Luminance/Saturation/Contrast/MiddleGray/Debanding`。
 - ⚠ **同步 mpv API 死锁**：`mpv_set_property` 等 core dispatch lock，软解 + `vo=libmpv` 直渲时若 core 卡在等 DR 图像会循环死锁（gdb 实证）。已修：`setHdrTarget` 幂等 + 首帧 `reevaluate` 排队到 GUI 线程；**软解片源做 HDR 切换验收必须覆盖这一格**。
+
+### 界面层级（z）约定（2026-12-01）
+
+窗口内是普通 Item，弹窗/工具提示是 **Popup**（渲染在窗口 overlay 里，只和彼此按 `Popup.z` 排序；
+普通 Item 的 z 不参与这个比较）。**同 z 的兄弟按声明顺序**：后声明的画在上面。
+
+窗口内 Item（`main.qml`）：
+
+| z | 内容 |
+|---|---|
+| 0 | Video，以及 `uiLayer` 里的 chrome：TopBar、CenterPlayBtn、IdleScreen、BottomBar（SeekPreview 是 BottomBar 的子项）——它们之间只靠声明顺序 |
+| 90 | **所有 OSD 同一层**：3D 控制提示、3D 管线 OSD、消息 OSD（2D/3D）、音量 OSD、Toast（2D/3D）、进度 OSD |
+| 100 | 3D 热键帮助（全屏面板；只有它需要压在其它 OSD 之上） |
+
+Popup（窗口 overlay，按 `Popup.z` 排序）：
+
+| z | 内容 |
+|---|---|
+| 0 | `PopupBase` 子类（音量/画质/TrueHDR/Speed/Aspect/Url/About/StereoPicker）、ContextMenu 与它的二级面板（二级靠"后打开"叠在主菜单上） |
+| 10 | `PlaylistPanel`（Drawer） |
+| **100** | **所有 `ToolTip`**（`IconButton` 的、播放列表条目路径的） |
+
+规则：
+
+- **工具提示永远高于面板**。Popup 默认 z=0，而播放列表面板是 z=10 → 默认值的 tooltip 会被面板
+  盖住（2026-12-01 用户报"播放列表条目的 tooltip 被播放列表本身遮挡"），所以两处 ToolTip 都显式写
+  `z: 100`。
+- **同类浮层不要为细微差别拆 z**（2026-12-01 用户要求）：以前 OSD 分成 97/98/99，实际它们从不同时
+  争同一块区域，纯属噪音——现在统一 90，顺序由声明顺序决定。只有"全屏帮助"这种确实要压在所有 OSD
+  之上的才单独给一层（100）。
+- 新增面板/浮层设 z 时，检查 tooltip 的 z 是否仍比它高。
 
 ### 渲染循环（Qt Quick）
 

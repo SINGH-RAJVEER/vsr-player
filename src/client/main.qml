@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Window
 import VSR 1.0
+import "ui/components"
 import "ui"
 
 /// UI 根：渲染层（Video）+ UI 层叠放。
@@ -51,6 +52,55 @@ Item {
         }
     }
 
+    // ── Click the picture = play/pause (mpv semantics) ─────────────
+    // Declared **below** uiLayer so every button, bar, popup and the disc-menu
+    // layer keeps priority — only bare picture area reaches this. It also covers
+    // the 3D presentation window (uiLayer is hidden there, this is not); the
+    // desktop control window has no picture, so it stays disabled there.
+    // The bars consume their own clicks (TopBar/BottomBar), the popups consume
+    // theirs (background MouseArea), and the centre icon is a pure indicator
+    // (CenterPlayBtn has no MouseArea), so "click the picture" means the picture.
+    MouseArea {
+        id: videoClickArea
+        anchors.fill: parent
+        acceptedButtons: Qt.LeftButton
+        enabled: !benchmarkMode && !controlMode && viewModel.hasMedia
+
+        /// 刚被"点外部"关掉的弹窗：那一下按压只用来关窗，不能再切播放。
+        /// ⚠ 只能靠一次性标记：Qt 在把 press 交给下面的 item 之前就关掉了弹窗
+        ///（qquickpopup.cpp: handlePress → tryClose → blockInput），按下时
+        /// `popups.anyOpen` 已经是 false。标记在**本次事件循环结束**时清掉
+        ///（Qt.callLater），只覆盖正在派发的这一下按压。
+        property bool swallowingDismissClick: false
+        function swallowDismissClick() {
+            swallowingDismissClick = true
+            Qt.callLater(function() { swallowingDismissClick = false })
+        }
+        onPressed: function(mouse) {
+            if (swallowingDismissClick)
+                mouse.accepted = false    // 不抢 grab → 不会合成 clicked
+        }
+        onClicked: viewModel.togglePlayPause()
+    }
+
+    Connections {
+        target: popups
+        function onClosed() { videoClickArea.swallowDismissClick() }
+    }
+    Connections {
+        // 播放列表面板是 Drawer，不在 PopupRegistry 里（它不参与"弹窗打开时
+        // 键位让位"的计数），但它的"点外部关闭"同样不能再切播放。
+        // ⚠ 必须挂 `opened` 而不是 `closed`：Drawer 的关闭是一条 **exit
+        // transition**（滑出动画），`closed()` 要等动画结束（~250 ms）才发，
+        // 那时这一下按压早就派发完了。`opened` 在 close() 起步时立即变 false
+        //（QQuickPopup::isOpened() = 无 transition 且在显示）。
+        target: playlistPanel
+        function onOpenedChanged() {
+            if (!playlistPanel.opened)
+                videoClickArea.swallowDismissClick()
+        }
+    }
+
     // ── UI 层（benchmark 模式隐藏）────────────────────────────────
     Item {
         id: uiLayer   // 信号处理器作用域不含父对象——弹窗互斥须经 uiLayer 显式调用
@@ -59,38 +109,6 @@ Item {
         anchors.fill: parent
         visible: !benchmarkMode && (controlMode || !stereo.active)
         enabled: !benchmarkMode
-
-        // 2D→3D 占位提示（本期不启动 3D 输出）。
-        Rectangle {
-            id: stereoToast
-            z: 1000
-            anchors.horizontalCenter: parent.horizontalCenter
-            anchors.bottom: parent.bottom
-            anchors.bottomMargin: 96
-            width: toastText.implicitWidth + 32
-            height: 38
-            radius: 6
-            color: "#dd202020"
-            border.width: 1; border.color: "#33ffffff"
-            opacity: 0
-            visible: opacity > 0
-            Behavior on opacity { NumberAnimation { duration: 150 } }
-            Text {
-                id: toastText
-                anchors.centerIn: parent
-                color: "#e0e0e0"; font.pixelSize: 14
-            }
-            Timer {
-                id: toastTimer
-                interval: 2000
-                onTriggered: stereoToast.opacity = 0
-            }
-            function show(msg) {
-                toastText.text = msg
-                opacity = 1
-                toastTimer.restart()
-            }
-        }
 
         // ── Auto-hide ───────────────────────────────────────────────
         // 显示 = 底部区域 hover（bottomBar.mouseInRegion：热区+进度条+
@@ -149,7 +167,7 @@ Item {
             onPositionChanged: { lastMenuPos = Qt.point(mouse.x, mouse.y) }
             // 3D presentation（主窗口在眼镜屏）不响应右键；此时 UI 在 control 窗口。
             enabled: controlMode || !stereo.active
-            onClicked: {
+            onClicked: function(mouse) {
                 if (mouse.button === Qt.RightButton) {
                     lastMenuPos = Qt.point(mouse.x, mouse.y)
                     uiLayer.closeOtherPopups(contextMenu)
@@ -177,7 +195,7 @@ Item {
             visible: enabled
             acceptedButtons: Qt.LeftButton
             hoverEnabled: true
-            onPositionChanged: {
+            onPositionChanged: function(mouse) {
                 if (!viewModel.discMenuActive) return
                 viewModel.discNavMouse("mouse-move", mouse.x / width, mouse.y / height)
             }
@@ -194,7 +212,7 @@ Item {
             overlaysVisible: viewModel.overlaysVisible
         }
 
-        // ── Center Play Button ─────────────────────────────────────
+        // ── Center play indicator ──────────────────────────────────
         CenterPlayBtn {
             anchors.fill: parent
             playing: viewModel.playing
@@ -202,12 +220,11 @@ Item {
             // Without media the IdleScreen owns the centre (its "continue last
             // playback" row is the same action), otherwise the two overlap. In a 3D
             // session the video lives on the glasses screen and the control window
-            // puts the glasses hint in the centre, so the button would overlap that.
-            // 光盘菜单播放中：整个 chrome 让位（uiLayer.discMenuPlaying），这颗
-            // 按钮也一起退出命中测试——否则它淡出后仍是画面正中的 72×72 点击区，
-            // 会把菜单中心项的点击抢成"播放/暂停"。暂停后（菜单交互结束）自动回来。
+            // puts the glasses hint in the centre, so the icon would overlap that.
+            // 光盘菜单播放中：整个 chrome 让位（uiLayer.discMenuPlaying）。
+            // 图标本身**不接受任何事件**（用户 2026-12-01）：点击画面任意非 UI
+            // 区域就是切播放/暂停（见下面的 videoClickArea），它只是状态指示。
             visible: viewModel.hasMedia && !controlMode && !uiLayer.discMenuPlaying
-            onClicked: viewModel.togglePlayPause()
         }
 
         // ── 无媒体：dropzone + 初始操作提示（用户 2026-11-15）────────
@@ -260,6 +277,8 @@ Item {
             aspectPopupOpen: aspectPopup.visible
             playlistOpen: playlistPanel.visible
             onSeeked: function(ms) { viewModel.seekAbsolute(ms) }
+            onScrubbed: function(ms) { viewModel.scrubTo(ms) }
+            onSeekRelative: function(ms) { viewModel.seekRelative(ms) }
             onPlayPauseClicked: viewModel.togglePlayPause()
             onPrevClicked: viewModel.playlistPrev()
             onNextClicked: viewModel.playlistNext()
@@ -749,7 +768,7 @@ Item {
     StereoVolume {
         id: volumeOsd
         anchors.fill: parent
-        z: 99
+        z: 90
         active: !controlMode
         volume: viewModel.volume
         muted: viewModel.muted
@@ -762,7 +781,7 @@ Item {
     Item {
         id: pipelineOsd
         anchors.fill: parent
-        z: 97
+        z: 90
         visible: !controlMode && stereo.active && viewModel.osdVisible
         Repeater {
             model: 2
@@ -778,9 +797,9 @@ Item {
                     // 文本按显示宽度补空格对齐（osdTextString 的约定）→ 等宽字体
                     font.family: "monospace"
                     font.pixelSize: 15
-                    color: "#e0e0e0"
+                    color: Theme.text
                     style: Text.Outline
-                    styleColor: "#c0000000"
+                    styleColor: Theme.textOutline
                     wrapMode: Text.NoWrap
                 }
             }
@@ -799,13 +818,13 @@ Item {
             text: "󰊪"   // mdi-glasses U+F02AA（字面字符；\uXXXX 只吃 4 位）
             font.family: iconFont
             font.pixelSize: 96
-            color: "#e0e0e0"
+            color: Theme.text
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: qsTr("请戴上眼镜观看")
             font.pixelSize: 18
-            color: "#e0e0e0"
+            color: Theme.text
         }
     }
 
@@ -814,7 +833,7 @@ Item {
     StereoMessage {
         id: messageOsd2d
         anchors.fill: parent
-        z: 98
+        z: 90
         active: !controlMode && !stereo.active
         perEye: false
     }
@@ -830,14 +849,14 @@ Item {
     Toast {
         id: toastOsd2d
         anchors.fill: parent
-        z: 99
+        z: 90
         active: !controlMode && !stereo.active
         perEye: false
     }
     Toast {
         id: toastOsd3d
         anchors.fill: parent
-        z: 99
+        z: 90
         active: !controlMode && stereo.active
         perEye: true
     }
@@ -854,7 +873,7 @@ Item {
     StereoProgress {
         id: progressOsd
         anchors.fill: parent
-        z: 99
+        z: 90
         active: !controlMode && stereo.active
         position: viewModel.currentTime
         duration: viewModel.duration
@@ -863,7 +882,7 @@ Item {
     StereoMessage {
         id: messageOsd3d
         anchors.fill: parent
-        z: 99
+        z: 90
         active: !controlMode && stereo.active
         perEye: true
     }

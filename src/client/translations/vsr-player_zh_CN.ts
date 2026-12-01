@@ -40,117 +40,117 @@
 <context>
     <name>BottomBar</name>
     <message>
-        <location filename="../ui/BottomBar.qml" line="104"/>
+        <location filename="../ui/BottomBar.qml" line="117"/>
         <source>Previous (B)</source>
         <translation>上一个 (B)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="107"/>
+        <location filename="../ui/BottomBar.qml" line="120"/>
         <source>Pause (Space)</source>
         <translation>暂停 (Space)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="107"/>
+        <location filename="../ui/BottomBar.qml" line="120"/>
         <source>Play (Space)</source>
         <translation>播放 (Space)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="109"/>
+        <location filename="../ui/BottomBar.qml" line="122"/>
         <source>Next (N)</source>
         <translation>下一个 (N)</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="111"/>
+        <location filename="../ui/BottomBar.qml" line="124"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="132"/>
+        <location filename="../ui/BottomBar.qml" line="145"/>
         <source>Volume</source>
         <translation>音量</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="138"/>
+        <location filename="../ui/BottomBar.qml" line="151"/>
         <source>Quality</source>
         <translation>画质</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="136"/>
+        <location filename="../ui/BottomBar.qml" line="149"/>
         <source>Quality (AI unavailable on this GPU)</source>
         <translation>画质（此 GPU 不支持 AI 处理）</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="143"/>
+        <location filename="../ui/BottomBar.qml" line="156"/>
         <source>HW</source>
         <translation>硬解</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="143"/>
+        <location filename="../ui/BottomBar.qml" line="156"/>
         <source>SW</source>
         <translation>软解</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="149"/>
+        <location filename="../ui/BottomBar.qml" line="162"/>
         <source>Software decoding only</source>
         <translation>此文件仅支持软解</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="148"/>
+        <location filename="../ui/BottomBar.qml" line="161"/>
         <source>Switch to SW decode</source>
         <translation>点击切换软解</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="137"/>
+        <location filename="../ui/BottomBar.qml" line="150"/>
         <source>Quality (VFX unavailable)</source>
         <translation>画质（VFX 不可用）</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="148"/>
+        <location filename="../ui/BottomBar.qml" line="161"/>
         <source>Switch to HW decode</source>
         <translation>点击切换硬解</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="151"/>
+        <location filename="../ui/BottomBar.qml" line="164"/>
         <source>Speed</source>
         <translation>倍速</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="151"/>
+        <location filename="../ui/BottomBar.qml" line="164"/>
         <source>Playback speed</source>
         <translation>播放速度</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="155"/>
+        <location filename="../ui/BottomBar.qml" line="168"/>
         <source>Aspect ratio</source>
         <translation>画面比例</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="165"/>
+        <location filename="../ui/BottomBar.qml" line="178"/>
         <source>Loop file</source>
         <translation>单曲循环</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="166"/>
+        <location filename="../ui/BottomBar.qml" line="179"/>
         <source>Loop playlist</source>
         <translation>列表循环</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="166"/>
+        <location filename="../ui/BottomBar.qml" line="179"/>
         <source>No loop</source>
         <translation>不循环</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="169"/>
+        <location filename="../ui/BottomBar.qml" line="182"/>
         <source>Exit fullscreen</source>
         <translation>退出全屏</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="169"/>
+        <location filename="../ui/BottomBar.qml" line="182"/>
         <source>Fullscreen</source>
         <translation>全屏</translation>
     </message>
     <message>
-        <location filename="../ui/BottomBar.qml" line="171"/>
+        <location filename="../ui/BottomBar.qml" line="184"/>
         <source>Playlist (P)</source>
         <translation>播放列表 (P)</translation>
     </message>
@@ -484,57 +484,57 @@
 <context>
     <name>IdleScreen</name>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="112"/>
+        <location filename="../ui/IdleScreen.qml" line="113"/>
         <source>Cannot play</source>
         <translation>无法播放</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="111"/>
+        <location filename="../ui/IdleScreen.qml" line="112"/>
         <source>Empty folder</source>
         <translation>空文件夹</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="108"/>
+        <location filename="../ui/IdleScreen.qml" line="109"/>
         <source>Opening…</source>
         <translation>正在打开…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="113"/>
+        <location filename="../ui/IdleScreen.qml" line="114"/>
         <source>Drop files here</source>
         <translation>把文件拖到这里</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="121"/>
+        <location filename="../ui/IdleScreen.qml" line="122"/>
         <source>or open with</source>
         <translation>或使用下面的方式打开</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="133"/>
+        <location filename="../ui/IdleScreen.qml" line="134"/>
         <source>Open file…</source>
         <translation>打开文件…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="139"/>
+        <location filename="../ui/IdleScreen.qml" line="140"/>
         <source>Open folder…</source>
         <translation>打开文件夹…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="145"/>
+        <location filename="../ui/IdleScreen.qml" line="146"/>
         <source>Open URL…</source>
         <translation>打开 URL…</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="152"/>
+        <location filename="../ui/IdleScreen.qml" line="153"/>
         <source>Retry</source>
         <translation>重试</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="159"/>
+        <location filename="../ui/IdleScreen.qml" line="160"/>
         <source>Continue last session</source>
         <translation>继续上次播放</translation>
     </message>
     <message>
-        <location filename="../ui/IdleScreen.qml" line="159"/>
+        <location filename="../ui/IdleScreen.qml" line="160"/>
         <source>Space</source>
         <translation>空格</translation>
     </message>
@@ -542,7 +542,7 @@
 <context>
     <name>ParamSliderRow</name>
     <message>
-        <location filename="../ui/components/ParamSliderRow.qml" line="70"/>
+        <location filename="../ui/components/ParamSliderRow.qml" line="71"/>
         <source>Reset</source>
         <translation>重置</translation>
     </message>
@@ -550,140 +550,140 @@
 <context>
     <name>PlayerViewModel</name>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3565"/>
-        <location filename="../PlayerViewModel.cpp" line="3573"/>
+        <location filename="../PlayerViewModel.cpp" line="3582"/>
+        <location filename="../PlayerViewModel.cpp" line="3590"/>
         <source>Source</source>
         <translation>源</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3614"/>
+        <location filename="../PlayerViewModel.cpp" line="3631"/>
         <source>Output</source>
         <translation>输出</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3646"/>
+        <location filename="../PlayerViewModel.cpp" line="3663"/>
         <source>VSR</source>
         <translation>超分</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3668"/>
+        <location filename="../PlayerViewModel.cpp" line="3685"/>
         <source>TrueHDR</source>
         <translation>TrueHDR</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3710"/>
+        <location filename="../PlayerViewModel.cpp" line="3727"/>
         <source>FRUC</source>
         <translation>插帧</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3732"/>
-        <location filename="../PlayerViewModel.cpp" line="3737"/>
+        <location filename="../PlayerViewModel.cpp" line="3749"/>
+        <location filename="../PlayerViewModel.cpp" line="3754"/>
         <source>Decoder</source>
         <translation>解码器</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3742"/>
+        <location filename="../PlayerViewModel.cpp" line="3759"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3744"/>
+        <location filename="../PlayerViewModel.cpp" line="3761"/>
         <source>Time</source>
         <translation>时间</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3748"/>
+        <location filename="../PlayerViewModel.cpp" line="3765"/>
         <source>Frames</source>
         <translation>帧数</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3752"/>
+        <location filename="../PlayerViewModel.cpp" line="3769"/>
         <source>GPU</source>
         <translation>显卡</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3755"/>
+        <location filename="../PlayerViewModel.cpp" line="3772"/>
         <source>Audio</source>
         <translation>音频</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3832"/>
+        <location filename="../PlayerViewModel.cpp" line="3849"/>
         <source>First run: compiling AI kernels…</source>
         <translation>首次运行：正在编译 AI 内核…</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3916"/>
+        <location filename="../PlayerViewModel.cpp" line="3933"/>
         <source>Out of video memory, playback stopped</source>
         <translation>显存不足，播放已停止</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3917"/>
+        <location filename="../PlayerViewModel.cpp" line="3934"/>
         <source>Playback stopped: graphics driver error</source>
         <translation>播放已停止：图形驱动错误</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3923"/>
+        <location filename="../PlayerViewModel.cpp" line="3940"/>
         <source>Possible cause: VFX settings too high / app VRAM leak</source>
         <translation>可能原因：VFX 参数过高 / 应用显存泄漏</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3925"/>
-        <location filename="../PlayerViewModel.cpp" line="3926"/>
+        <location filename="../PlayerViewModel.cpp" line="3942"/>
+        <location filename="../PlayerViewModel.cpp" line="3943"/>
         <source>See the log for details</source>
         <translation>详见日志</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3995"/>
+        <location filename="../PlayerViewModel.cpp" line="4012"/>
         <source>Unrecognized format</source>
         <translation>无法识别的格式</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3996"/>
+        <location filename="../PlayerViewModel.cpp" line="4013"/>
         <source>Nothing to play</source>
         <translation>没有可播放的内容</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3997"/>
+        <location filename="../PlayerViewModel.cpp" line="4014"/>
         <source>Could not load the file</source>
         <translation>无法载入文件</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3998"/>
+        <location filename="../PlayerViewModel.cpp" line="4015"/>
         <source>Not supported</source>
         <translation>不支持此格式</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="3999"/>
+        <location filename="../PlayerViewModel.cpp" line="4016"/>
         <source>Audio output failed to start</source>
         <translation>音频输出初始化失败</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4000"/>
+        <location filename="../PlayerViewModel.cpp" line="4017"/>
         <source>Video output failed to start</source>
         <translation>视频输出初始化失败</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4001"/>
+        <location filename="../PlayerViewModel.cpp" line="4018"/>
         <source>Invalid request</source>
         <translation>无效的请求</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4002"/>
+        <location filename="../PlayerViewModel.cpp" line="4019"/>
         <source>Not implemented</source>
         <translation>尚未实现</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4003"/>
+        <location filename="../PlayerViewModel.cpp" line="4020"/>
         <source>Out of memory</source>
         <translation>内存不足</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4005"/>
+        <location filename="../PlayerViewModel.cpp" line="4022"/>
         <source>Could not open the stream</source>
         <translation>无法打开串流</translation>
     </message>
     <message>
-        <location filename="../PlayerViewModel.cpp" line="4006"/>
+        <location filename="../PlayerViewModel.cpp" line="4023"/>
         <source>Could not open the file</source>
         <translation>无法打开文件</translation>
     </message>
@@ -749,22 +749,22 @@
 <context>
     <name>PlaylistPanel</name>
     <message>
-        <location filename="../ui/PlaylistPanel.qml" line="36"/>
+        <location filename="../ui/PlaylistPanel.qml" line="39"/>
         <source>Playlist</source>
         <translation>播放列表</translation>
     </message>
     <message>
-        <location filename="../ui/PlaylistPanel.qml" line="48"/>
+        <location filename="../ui/PlaylistPanel.qml" line="51"/>
         <source>Clear playlist</source>
         <translation>清空播放列表</translation>
     </message>
     <message>
-        <location filename="../ui/PlaylistPanel.qml" line="162"/>
+        <location filename="../ui/PlaylistPanel.qml" line="166"/>
         <source> (empty folder)</source>
         <translation>（空文件夹）</translation>
     </message>
     <message>
-        <location filename="../ui/PlaylistPanel.qml" line="163"/>
+        <location filename="../ui/PlaylistPanel.qml" line="167"/>
         <source> (unplayable)</source>
         <translation>（无法播放）</translation>
     </message>
@@ -865,7 +865,7 @@
 <context>
     <name>SeekPreview</name>
     <message>
-        <location filename="../ui/SeekPreview.qml" line="53"/>
+        <location filename="../ui/SeekPreview.qml" line="64"/>
         <source>Thumbnail unavailable</source>
         <translation>无法获取缩略图</translation>
     </message>
@@ -873,12 +873,12 @@
 <context>
     <name>SegToggle</name>
     <message>
-        <location filename="../ui/components/SegToggle.qml" line="9"/>
+        <location filename="../ui/components/SegToggle.qml" line="10"/>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../ui/components/SegToggle.qml" line="10"/>
+        <location filename="../ui/components/SegToggle.qml" line="11"/>
         <source>On</source>
         <translation>开启</translation>
     </message>
@@ -899,102 +899,102 @@
 <context>
     <name>StereoHotkeyHelp</name>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="54"/>
+        <location filename="../StereoHotkeyHelp.qml" line="58"/>
         <source>HotKeys</source>
         <translation>热键</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="70"/>
+        <location filename="../StereoHotkeyHelp.qml" line="74"/>
         <source>Toggle HotKeys Help</source>
         <translation>显示/隐藏热键帮助</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="75"/>
+        <location filename="../StereoHotkeyHelp.qml" line="79"/>
         <source>Side-by-Side</source>
         <translation>左右并排</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="75"/>
+        <location filename="../StereoHotkeyHelp.qml" line="79"/>
         <source>Top-and-Bottom</source>
         <translation>上下并列</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="82"/>
+        <location filename="../StereoHotkeyHelp.qml" line="86"/>
         <source>Normal Eyes</source>
         <translation>正常眼序</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="82"/>
+        <location filename="../StereoHotkeyHelp.qml" line="86"/>
         <source>Swapped Eyes</source>
         <translation>交换眼序</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="83"/>
+        <location filename="../StereoHotkeyHelp.qml" line="87"/>
         <source>Left Eye</source>
         <translation>左眼</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="83"/>
+        <location filename="../StereoHotkeyHelp.qml" line="87"/>
         <source>Right Eye</source>
         <translation>右眼</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="90"/>
+        <location filename="../StereoHotkeyHelp.qml" line="94"/>
         <source>Full</source>
         <translation>全</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="90"/>
+        <location filename="../StereoHotkeyHelp.qml" line="94"/>
         <source>Half</source>
         <translation>半</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="100"/>
+        <location filename="../StereoHotkeyHelp.qml" line="104"/>
         <source>Play / Pause</source>
         <translation>播放 / 暂停</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="105"/>
+        <location filename="../StereoHotkeyHelp.qml" line="109"/>
         <source>Seek -5s</source>
         <translation>快退 5 秒</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="110"/>
+        <location filename="../StereoHotkeyHelp.qml" line="114"/>
         <source>Seek +5s</source>
         <translation>快进 5 秒</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="115"/>
+        <location filename="../StereoHotkeyHelp.qml" line="119"/>
         <source>Seek -10s</source>
         <translation>快退 10 秒</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="120"/>
+        <location filename="../StereoHotkeyHelp.qml" line="124"/>
         <source>Seek +10s</source>
         <translation>快进 10 秒</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="125"/>
+        <location filename="../StereoHotkeyHelp.qml" line="129"/>
         <source>Volume up</source>
         <translation>音量 +</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="130"/>
+        <location filename="../StereoHotkeyHelp.qml" line="134"/>
         <source>Volume down</source>
         <translation>音量 -</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="135"/>
+        <location filename="../StereoHotkeyHelp.qml" line="139"/>
         <source>No override</source>
         <translation>不覆盖</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="143"/>
+        <location filename="../StereoHotkeyHelp.qml" line="147"/>
         <source>Previous</source>
         <translation>上一个</translation>
     </message>
     <message>
-        <location filename="../StereoHotkeyHelp.qml" line="148"/>
+        <location filename="../StereoHotkeyHelp.qml" line="152"/>
         <source>Next</source>
         <translation>下一个</translation>
     </message>
@@ -1002,22 +1002,22 @@
 <context>
     <name>StereoMessage</name>
     <message>
-        <location filename="../ui/StereoMessage.qml" line="23"/>
+        <location filename="../ui/StereoMessage.qml" line="24"/>
         <source>Per-eye aspect %1</source>
         <translation>每眼比例 %1</translation>
     </message>
     <message>
-        <location filename="../ui/StereoMessage.qml" line="24"/>
+        <location filename="../ui/StereoMessage.qml" line="25"/>
         <source>Aspect %1</source>
         <translation>画面比例 %1</translation>
     </message>
     <message>
-        <location filename="../ui/StereoMessage.qml" line="31"/>
+        <location filename="../ui/StereoMessage.qml" line="32"/>
         <source>Per-eye aspect: no override</source>
         <translation>每眼比例：不覆盖</translation>
     </message>
     <message>
-        <location filename="../ui/StereoMessage.qml" line="31"/>
+        <location filename="../ui/StereoMessage.qml" line="32"/>
         <source>Aspect: no override</source>
         <translation>画面比例：不覆盖</translation>
     </message>
@@ -1063,7 +1063,7 @@
 <context>
     <name>TopBar</name>
     <message>
-        <location filename="../ui/TopBar.qml" line="34"/>
+        <location filename="../ui/TopBar.qml" line="40"/>
         <source>VSR Player</source>
         <translation>VSR 播放器</translation>
     </message>
@@ -1150,54 +1150,54 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../main.qml" line="606"/>
+        <location filename="../main.qml" line="625"/>
         <source>Open media</source>
         <translation>打开媒体</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="618"/>
+        <location filename="../main.qml" line="637"/>
         <source>Audio files (*.mp3 *.flac *.wav *.ogg *.m4a)</source>
         <translation>音频文件 (*.mp3 *.flac *.wav *.ogg *.m4a)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="610"/>
-        <location filename="../main.qml" line="619"/>
+        <location filename="../main.qml" line="629"/>
+        <location filename="../main.qml" line="638"/>
         <source>Subtitle files (*.srt *.ass *.ssa *.vtt *.sub *.sbv)</source>
         <translation>字幕文件 (*.srt *.ass *.ssa *.vtt *.sub *.sbv)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="597"/>
+        <location filename="../main.qml" line="616"/>
         <source>Add folder to playlist</source>
         <translation>追加文件夹到播放列表</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="598"/>
+        <location filename="../main.qml" line="617"/>
         <source>Open folder</source>
         <translation>打开文件夹</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="611"/>
-        <location filename="../main.qml" line="620"/>
+        <location filename="../main.qml" line="630"/>
+        <location filename="../main.qml" line="639"/>
         <source>All files (*)</source>
         <translation>所有文件 (*)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="613"/>
+        <location filename="../main.qml" line="632"/>
         <source>Media files (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv *.iso *.mp3 *.flac *.wav *.ogg *.m4a)</source>
         <translation>媒体文件 (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv *.iso *.mp3 *.flac *.wav *.ogg *.m4a)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="614"/>
+        <location filename="../main.qml" line="633"/>
         <source>Video files (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv)</source>
         <translation>视频文件 (*.mp4 *.mkv *.webm *.avi *.mov *.ts *.m2ts *.mts *.flv *.wmv)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="617"/>
+        <location filename="../main.qml" line="636"/>
         <source>Blu-ray images (*.iso)</source>
         <translation>蓝光镜像 (*.iso)</translation>
     </message>
     <message>
-        <location filename="../main.qml" line="806"/>
+        <location filename="../main.qml" line="825"/>
         <source>请戴上眼镜观看</source>
         <translation>请戴上眼镜观看</translation>
     </message>

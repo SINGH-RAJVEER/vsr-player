@@ -1,4 +1,5 @@
 import QtQuick
+import "."
 import QtQuick.Controls
 
 Item {
@@ -16,7 +17,7 @@ Item {
     // 不响应点击/悬停、文字转灰。用 QQuickItem 内置 enabled，不新增属性。
     Rectangle {
         id: ibBg; anchors.fill: parent; radius: 4
-        color: root.enabled && (ibHover.hovered || root.highlighted) ? "#33ffffff" : "transparent"
+        color: root.enabled && (ibHover.hovered || root.highlighted) ? Theme.controlHover : "transparent"
         Behavior on color { ColorAnimation { duration: 150 } }
     }
     Text {
@@ -24,8 +25,8 @@ Item {
         font.family: label ? "" : iconFont
         font.pixelSize: label ? 13 : size   // label 固定 13（统一字号）；字形随 size
         text: label ? label : codepoint
-        color: !root.enabled ? "#6a6a6a"
-                             : (ibHover.hovered || root.highlighted ? "#ffffff" : "#c8c8c8")
+        color: !root.enabled ? Theme.textDisabled
+                             : (ibHover.hovered || root.highlighted ? Theme.textStrong : Theme.icon)
         Behavior on color { ColorAnimation { duration: 150 } }
         renderType: Text.NativeRendering
     }
@@ -37,9 +38,12 @@ Item {
     }
     HoverHandler { id: ibHover }
     ToolTip {
+        // ⚠ 层级：ToolTip 是 Popup，在窗口 overlay 里按 Popup.z 排序；默认 0
+        // 会被面板（PlaylistPanel Drawer z:10）盖住。工具提示一律 z=100。
+        z: 100
         visible: ibHover.hovered && tooltip !== ""; text: tooltip
         delay: 600; font.pixelSize: 13
-        background: Rectangle { color: "#d9111111"; radius: 4; border { width: 1; color: "#22ffffff" } }
-        contentItem: Text { text: tooltip; color: "#e0e0e0"; font.pixelSize: 13 }
+        background: Rectangle { color: Theme.surface; radius: 4; border { width: 1; color: Theme.divider } }
+        contentItem: Text { text: tooltip; color: Theme.text; font.pixelSize: 13 }
     }
 }

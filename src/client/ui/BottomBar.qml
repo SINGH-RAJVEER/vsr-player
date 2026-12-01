@@ -34,6 +34,8 @@ Item {
     signal playlistClicked()
     signal loopClicked()
     signal seeked(real ms)
+    signal scrubbed(real ms)
+    signal seekRelative(int offsetMs)
 
     /// 自动隐藏保持条件：整个 UI 区域（热区 40 + 进度条 14 + bottombar 48）
     /// 视作**一个连续区域**——单个 HoverHandler 挂在 root 上（implicitHeight
@@ -69,14 +71,20 @@ Item {
         currentTime: root.currentTime
         overlaysVisible: root.overlaysVisible
         onSeeked: function(ms) { root.seeked(ms) }
+        onScrubbed: function(ms) { root.scrubbed(ms) }
+        onSeekRelative: function(ms) { root.seekRelative(ms) }
     }
 
     // ── 悬停预览（缩略图 + 时间/章节名）──────────────────────────
     // 放在进度条上方、跟随指针；没有缩略图时只显示时间气泡。
     SeekPreview {
         id: seekPreview
+        // `pressed` counts as well: while dragging the pointer may leave the seek
+        // bar's expanded band and the panel must not disappear at that moment
+        // (ProgressSlider keeps updating hoverX/hoverMs during a drag).
         visible: root.overlaysVisible &&
-                 (progress.hovered || progress.debugHoverMs >= 0) && root.duration > 0
+                 (progress.hovered || progress.pressed || progress.debugHoverMs >= 0) &&
+                 root.duration > 0
         cursorX: progress.x + progress.hoverX
         hoverMs: progress.hoverMs
         // 面板高度随画面宽高比变（108…192 逻辑 px），所以位置必须按当前高度算：
@@ -93,10 +101,15 @@ Item {
         height: 48
         gradient: Gradient {
             GradientStop { position: 0.0; color: "transparent" }
-            GradientStop { position: 1.0; color: "#cc000000" }
+            GradientStop { position: 1.0; color: Theme.scrim }
         }
         opacity: root.overlaysVisible ? 1.0 : 0.0
         Behavior on opacity { NumberAnimation { duration: 300; easing.type: Easing.OutCubic } }
+
+        // The bar is UI, not picture: consume left clicks (declared first, so the
+        // button rows below stay on top) — otherwise they would fall through to
+        // main.qml's videoClickArea and toggle playback.
+        MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton }
 
         Row {
             anchors { left: parent.left; verticalCenter: parent.verticalCenter; leftMargin: 12 }
@@ -111,13 +124,13 @@ Item {
             IconButton { codepoint: "󰓛"; size: 22; tooltip: qsTr("Stop")
                 onClicked: root.stopClicked() }
 
-            Rectangle { width: 1; height: 20; color: "#0fffffff"; anchors.verticalCenter: parent.verticalCenter }
+            Rectangle { width: 1; height: 20; color: Theme.hairline; anchors.verticalCenter: parent.verticalCenter }
 
             Text {
                 // 时间格式单一事实源 = PlayerViewModel::formatTime（预览面板同用）
                 text: viewModel.formatTime(root.currentTime) + " / "
                       + viewModel.formatTime(root.duration)
-                color: "#e0e0e0"; font.pixelSize: 13
+                color: Theme.text; font.pixelSize: 13
                 anchors.verticalCenter: parent.verticalCenter
             }
         }
